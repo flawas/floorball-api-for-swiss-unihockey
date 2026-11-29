@@ -28,7 +28,7 @@ class SWFL_Admin_Settings {
 	/**
 	 * Name of the checkbox that removes the stored Partner API secret (not an option of its own).
 	 *
-	 * @since 2.2.1
+	 * @since 2.3.0
 	 * @var   string
 	 */
 	const SECRET_REMOVE_FIELD = 'swfl_api_secret_remove';
@@ -708,11 +708,11 @@ class SWFL_Admin_Settings {
 	 * whitespace can all be part of a valid secret). Only control characters and surrounding whitespace go,
 	 * which no secret contains and which a copy and paste commonly adds. The settings page never prints the
 	 * stored secret, so its field is submitted empty: an empty value keeps the stored secret, and only the
-	 * checkbox "Remove the stored secret" (SECRET_REMOVE_FIELD) clears it. Since 2.2.1 the same holds for
+	 * checkbox "Remove the stored secret" (SECRET_REMOVE_FIELD) clears it. Since 2.3.0 the same holds for
 	 * update_option() with an empty value; delete_option() still removes the secret.
 	 *
 	 * @since 2.0.2
-	 * @since 2.2.1 An empty value keeps the stored secret.
+	 * @since 2.3.0 An empty value keeps the stored secret.
 	 *
 	 * @param mixed $value Raw submitted value.
 	 * @return string Secret without control characters and surrounding whitespace.
@@ -922,7 +922,7 @@ class SWFL_Admin_Settings {
 	 * while a value is stored, so the stored value never reaches the page.
 	 *
 	 * @since 2.0.1
-	 * @since 2.2.1 Supports `hide_value` and `autocomplete`.
+	 * @since 2.3.0 Supports `hide_value` and `autocomplete`.
 	 * @param array $args  Field definition.
 	 * @param mixed $value Stored value.
 	 */

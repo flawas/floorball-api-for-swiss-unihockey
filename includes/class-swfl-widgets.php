@@ -307,7 +307,7 @@ class SWFL_Widgets {
 	 * Print the class attribute of a header cell: right alignment, the column role and the hidden-when-narrow class.
 	 *
 	 * @since 2.0.1
-	 * @since 2.2.1 Adds the column role.
+	 * @since 2.3.0 Adds the column role.
 	 * @param array $columns Column data, see render_table_element().
 	 * @param int   $i       Column index.
 	 * @return void
@@ -415,7 +415,7 @@ class SWFL_Widgets {
 	 * set large and the periods small.
 	 *
 	 * @since 1.1.0
-	 * @since 2.2.1 `$minor` also carries the column role; result cells split score and periods.
+	 * @since 2.3.0 `$minor` also carries the column role; result cells split score and periods.
 	 * @param array  $cell    Cell.
 	 * @param string $label   Column label, used as the mobile data-label.
 	 * @param int    $game_id Game id of the row, 0 when none.

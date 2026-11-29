@@ -490,7 +490,7 @@ class SWFL_Table_Data {
 	 * `sfa-col-date`, `sfa-col-place`, `sfa-col-team`, `sfa-col-home`, `sfa-col-away`, `sfa-col-logo` and
 	 * `sfa-col-vs` (the separator between the teams). Unknown labels get no role.
 	 *
-	 * @since 2.2.1
+	 * @since 2.3.0
 	 * @param string[] $labels Column labels by index.
 	 * @return array<int,string> CSS class by column index, only for columns with a known role.
 	 */
@@ -527,7 +527,7 @@ class SWFL_Table_Data {
 	/**
 	 * Split a result such as "6:2 (3:2, 3:0, 0:0)" into the score and the rest (periods, "n.V.", "n.P.").
 	 *
-	 * @since 2.2.1
+	 * @since 2.3.0
 	 * @param string $text Result text.
 	 * @return string[]|null Array with `score` and `detail`, null when the text does not start with a score.
 	 */

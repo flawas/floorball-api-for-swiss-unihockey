@@ -34,7 +34,7 @@ class SWFL_Display {
 	 * Render an error banner for failed or empty API responses.
 	 *
 	 * @since 1.0.0
-	 * @since 2.2.1 Added `$is_info` for notices that explain a limit instead of reporting a failure.
+	 * @since 2.3.0 Added `$is_info` for notices that explain a limit instead of reporting a failure.
 	 *
 	 * @param string $message Already translated message (escaped here, late).
 	 * @param bool   $is_info Optional. Show a neutral notice (role status) instead of an error (role alert).
