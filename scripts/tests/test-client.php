@@ -5,6 +5,11 @@
  * @package SWFL
  */
 
+// Loaded by run.php after bootstrap.php, which defines ABSPATH on the command line only.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Cache key of a free-API request, as built by SWFL_Client::fetch_data().
  *

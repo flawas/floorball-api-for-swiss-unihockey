@@ -4,24 +4,9 @@
  * Mobile-first approach with emphasis on responsiveness
  */
 
-/* Color Scheme - Swiss Unihockey Branding */
-:root {
-    --sfa-primary: #0066cc;
-    --sfa-primary-dark: #004c99;
-    --sfa-primary-light: #3385d6;
-    --sfa-secondary: #ff6600;
-    --sfa-secondary-dark: #cc5200;
-    --sfa-light-bg: #f8f9fa;
-    --sfa-border: #e0e0e0;
-    --sfa-text: #2c3e50;
-    --sfa-text-light: #7f8c8d;
-    --sfa-success: #27ae60;
-    --sfa-warning: #f39c12;
-    --sfa-danger: #e74c3c;
-}
-
 /* Design tokens (--sfa-sys-*). Defined in the plugin scope only; :root and dark mode stay untouched.
-   Tokens with a legacy counterpart reference the --sfa-* variable so :root overrides keep working. */
+   Tokens with a legacy counterpart reference the --sfa-* variable, so a theme that sets --sfa-primary and the like
+   (on :root or the wrapper) still overrides them. The plugin itself no longer defines those variables. */
 .swiss-floorball-plugin {
     /* Color */
     --sfa-sys-color-primary: var(--sfa-primary, #0066cc);
@@ -38,11 +23,14 @@
     --sfa-sys-color-on-tertiary-container: #261a00;
     --sfa-sys-color-error: var(--sfa-danger, #e74c3c);
     --sfa-sys-color-on-error: #ffffff;
-    --sfa-sys-color-surface: var(--sfa-light-bg, #f8f9fa);
-    --sfa-sys-color-on-surface: var(--sfa-text, #2c3e50);
-    --sfa-sys-color-on-surface-variant: var(--sfa-text-light, #7f8c8d);
-    --sfa-sys-color-surface-container: #eef1f4;
-    --sfa-sys-color-outline: var(--sfa-border, #e0e0e0);
+    /* Matchblatt palette: ink on white, court-line dividers, hall-floor tint. */
+    --sfa-sys-color-surface: var(--sfa-light-bg, #ffffff);
+    --sfa-sys-color-on-surface: var(--sfa-text, #1d2630);
+    --sfa-sys-color-on-surface-variant: var(--sfa-text-light, #5a6673);
+    --sfa-sys-color-surface-container: #f2f5f7;
+    --sfa-sys-color-outline: var(--sfa-border, #d5dbe1);
+    --sfa-sys-color-info-container: #e8eef4;
+    --sfa-sys-color-on-info-container: #1d2630;
     --sfa-sys-color-error-container: #fbe3df;
     --sfa-sys-color-on-error-container: #5c110a;
     --sfa-sys-color-success: var(--sfa-success, #27ae60);
@@ -63,7 +51,9 @@
     --sfa-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
 
     /* Typography */
-    --sfa-sys-font-family: 'SFA Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    /* Text follows the font of the club site (font-family: inherit on every text element, see the rules below).
+       Scores, ranks and points use the condensed scoreboard figures; the theme font fills in any other sign. */
+    --sfa-sys-font-family-figures: 'SFA Scoreboard', system-ui, sans-serif;
     --sfa-sys-font-weight-regular: 400;
     --sfa-sys-font-weight-medium: 500;
     --sfa-sys-font-weight-bold: 700;
@@ -91,29 +81,19 @@
     --sfa-sys-elevation-3: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 8px 3px rgba(0, 0, 0, 0.15);
     --sfa-sys-elevation-4: 0 2px 3px rgba(0, 0, 0, 0.3), 0 6px 10px 4px rgba(0, 0, 0, 0.15);
     --sfa-sys-elevation-5: 0 4px 4px rgba(0, 0, 0, 0.3), 0 8px 12px 6px rgba(0, 0, 0, 0.15);
-    font-family: 'SFA Roboto', Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --swfl-icon-size: 1em;
     --swfl-icon-color: currentColor;
     scroll-behavior: smooth;
 }
 
-/* Self-hosted Roboto (variable font, Latin + Latin Extended) — no request to Google at runtime */
+/* Scoreboard figures: Barlow Condensed 600, reduced to digits and the signs of scores and table figures. */
 @font-face {
-    font-family: 'SFA Roboto';
+    font-family: 'SFA Scoreboard';
     font-style: normal;
-    font-weight: 100 900;
+    font-weight: 600;
     font-display: swap;
-    src: url('../../fonts/roboto-v51-latin-ext.woff2') format('woff2-variations'), url('../../fonts/roboto-v51-latin-ext.woff2') format('woff2');
-    unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-    font-family: 'SFA Roboto';
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: swap;
-    src: url('../../fonts/roboto-v51-latin.woff2') format('woff2-variations'), url('../../fonts/roboto-v51-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    src: url('../../fonts/barlow-condensed-600-digits.woff2') format('woff2');
+    unicode-range: U+0020, U+0028-0029, U+002B-002E, U+0030-003A, U+2013, U+2212;
 }
 
 /* Inline SVG icons (Material Symbols) */
@@ -144,7 +124,7 @@
 .swiss-floorball-plugin .swiss-floorball-container h3,
 .swiss-floorball-plugin .swiss-floorball-container h4,
 .swiss-floorball-plugin .swiss-floorball-container h5 {
-    color: var(--sfa-text);
+    color: var(--sfa-sys-color-on-surface);
     margin-bottom: 1rem;
     font-weight: 600;
     line-height: 1.3;
@@ -170,39 +150,14 @@
     font-size: clamp(14px, 2.5vw, 18px);
 }
 
-/* Enhanced Card Styling - Fully Responsive */
+/* Cards (game detail): a quiet outlined surface. No lift or gradient on hover: the card is not a link. */
 .swiss-floorball-plugin .card {
-    background: white;
-    border: 1px solid var(--sfa-border);
-    border-radius: 12px;
-    padding: clamp(16px, 3vw, 24px);
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
-    overflow: hidden;
-}
-
-.swiss-floorball-plugin .card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 4px;
-    height: 100%;
-    background: linear-gradient(180deg, var(--sfa-primary) 0%, var(--sfa-secondary) 100%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.swiss-floorball-plugin .card:hover {
-    box-shadow: 0 8px 24px rgba(0, 102, 204, 0.12);
-    transform: translateY(-4px);
-    border-color: var(--sfa-primary-light);
-}
-
-.swiss-floorball-plugin .card:hover::before {
-    opacity: 1;
+    margin-bottom: 20px;
+    padding: clamp(16px, 3vw, 24px);
+    background: var(--sfa-sys-color-surface);
+    border: 1px solid var(--sfa-sys-color-outline);
+    border-radius: var(--sfa-sys-shape-corner-sm);
 }
 
 .swiss-floorball-plugin .card-body {
@@ -212,13 +167,13 @@
 .swiss-floorball-plugin .card-title {
     font-size: clamp(16px, 3vw, 20px);
     font-weight: 600;
-    color: var(--sfa-text);
+    color: var(--sfa-sys-color-on-surface);
     margin-bottom: 12px;
 }
 
 .swiss-floorball-plugin .card-text {
     font-size: clamp(13px, 2.5vw, 15px);
-    color: var(--sfa-text-light);
+    color: var(--sfa-sys-color-on-surface-variant);
     line-height: 1.6;
 }
 
@@ -246,7 +201,7 @@
     border-spacing: 0;
     background: var(--sfa-sys-color-surface-container);
     color: var(--sfa-sys-color-on-surface);
-    font-family: var(--sfa-sys-font-family);
+    font-family: inherit;
     line-height: var(--sfa-sys-line-height-body);
     border-radius: var(--sfa-sys-shape-corner-md);
     border: 1px solid var(--sfa-sys-color-outline);
@@ -267,12 +222,10 @@
     text-align: left;
     white-space: nowrap;
     background: var(--sfa-sys-color-surface-container);
-    color: var(--sfa-sys-color-on-surface);
+    color: var(--sfa-sys-color-on-surface-variant);
     font-size: var(--sfa-sys-font-size-label);
-    font-weight: var(--sfa-sys-font-weight-medium);
+    font-weight: 600;
     line-height: var(--sfa-sys-line-height-tight);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     border-bottom: 1px solid var(--sfa-sys-color-outline);
 }
 
@@ -287,8 +240,9 @@
     padding: 12px 16px;
     border-bottom: 1px solid var(--sfa-sys-color-outline);
     color: var(--sfa-sys-color-on-surface);
-    font-size: var(--sfa-sys-font-size-body);
+    font-size: 0.9375rem;
     line-height: var(--sfa-sys-line-height-body);
+    vertical-align: middle;
 }
 
 .swiss-floorball-plugin .table tbody tr,
@@ -335,10 +289,10 @@
 .swiss-floorball-plugin .sfa-card a {
     display: inline-flex;
     align-items: center;
-    min-width: 48px;
-    min-height: 48px;
-    color: var(--sfa-sys-color-primary);
-    font-weight: var(--sfa-sys-font-weight-medium);
+    min-width: 44px;
+    min-height: 44px;
+    color: inherit;
+    font-weight: inherit;
     text-decoration: none;
     border-bottom: 2px solid transparent;
     transition: border-color 150ms ease;
@@ -476,7 +430,7 @@
     color: var(--sfa-sys-color-on-primary);
     text-decoration: none;
     border-radius: var(--sfa-sys-shape-corner-full);
-    font-family: var(--sfa-sys-font-family);
+    font-family: inherit;
     font-weight: var(--sfa-sys-font-weight-medium);
     font-size: var(--sfa-sys-font-size-body);
     line-height: var(--sfa-sys-line-height-tight);
@@ -591,7 +545,7 @@
 /* Game Score Display - Enhanced & Responsive */
 .swiss-floorball-plugin .game-score-card {
     background: white;
-    border: 1px solid var(--sfa-border);
+    border: 1px solid var(--sfa-sys-color-outline);
     border-radius: 12px;
     padding: clamp(16px, 3vw, 24px);
     margin-bottom: 20px;
@@ -619,7 +573,7 @@
 .swiss-floorball-plugin .game-score {
     font-size: clamp(24px, 6vw, 36px);
     font-weight: 700;
-    color: var(--sfa-primary);
+    color: var(--sfa-sys-color-primary);
 }
 
 .swiss-floorball-plugin .game-info {
@@ -630,14 +584,14 @@
 .swiss-floorball-plugin .game-info p {
     margin: clamp(4px, 1vw, 8px) 0;
     font-size: clamp(12px, 2.5vw, 14px);
-    color: var(--sfa-text-light);
+    color: var(--sfa-sys-color-on-surface-variant);
 }
 
 /* Loading State */
 .swiss-floorball-plugin .loading {
     text-align: center;
     padding: clamp(30px, 5vw, 50px);
-    color: var(--sfa-text-light);
+    color: var(--sfa-sys-color-on-surface-variant);
 }
 
 .swiss-floorball-plugin .loading::before {
@@ -645,8 +599,8 @@
     display: inline-block;
     width: clamp(30px, 6vw, 40px);
     height: clamp(30px, 6vw, 40px);
-    border: 4px solid var(--sfa-light-bg);
-    border-top-color: var(--sfa-primary);
+    border: 4px solid var(--sfa-sys-color-surface-container);
+    border-top-color: var(--sfa-sys-color-primary);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
 }
@@ -662,9 +616,9 @@
     box-sizing: border-box;
     margin: 0 0 16px;
     padding: 12px 16px;
-    border-radius: var(--sfa-sys-shape-corner-md);
-    background: var(--sfa-sys-color-primary-container);
-    color: var(--sfa-sys-color-on-primary-container);
+    border-radius: 6px;
+    background: var(--sfa-sys-color-info-container);
+    color: var(--sfa-sys-color-on-info-container);
     font-size: var(--sfa-sys-font-size-body);
     line-height: var(--sfa-sys-line-height-body);
 }
@@ -686,6 +640,7 @@
 .swiss-floorball-plugin .sfa-info-box--danger {
     background: var(--sfa-sys-color-error-container);
     color: var(--sfa-sys-color-on-error-container);
+    box-shadow: inset 3px 0 0 var(--sfa-sys-color-error);
 }
 
 /* Outlined text field (search). Styling only; the frontend renders no search input yet. */
@@ -698,7 +653,7 @@
     color: var(--sfa-sys-color-on-surface);
     border: 1px solid var(--sfa-sys-color-on-surface-variant);
     border-radius: var(--sfa-sys-shape-corner-xs);
-    font-family: var(--sfa-sys-font-family);
+    font-family: inherit;
     font-size: var(--sfa-sys-font-size-title);
     transition: border-color var(--sfa-sys-motion-duration-short) var(--sfa-sys-motion-easing-standard);
 }
@@ -723,10 +678,10 @@
 .swiss-floorball-plugin .empty-state {
     text-align: center;
     padding: clamp(40px, 8vw, 70px) clamp(16px, 3vw, 24px);
-    color: var(--sfa-text-light);
-    background: var(--sfa-light-bg);
+    color: var(--sfa-sys-color-on-surface-variant);
+    background: var(--sfa-sys-color-surface-container);
     border-radius: 12px;
-    border: 2px dashed var(--sfa-border);
+    border: 2px dashed var(--sfa-sys-color-outline);
 }
 
 .swiss-floorball-plugin .empty-state-icon {
@@ -850,6 +805,8 @@
         --sfa-sys-color-on-surface-variant: #b0b7bf;
         --sfa-sys-color-surface-container: #1c2024;
         --sfa-sys-color-outline: #3a4048;
+        --sfa-sys-color-info-container: #1f2a35;
+        --sfa-sys-color-on-info-container: #e3e6ea;
         --sfa-sys-color-focus-ring: #8ab4f8;
         --sfa-light-bg: #1c2024;
         --sfa-border: #3a4048;
@@ -896,8 +853,7 @@
         color: var(--sfa-sys-color-on-surface-variant);
     }
 
-    .swiss-floorball-plugin:not([data-sfa-theme="light"]) .game-score,
-    .swiss-floorball-plugin:not([data-sfa-theme="light"]) .sfa-section-title {
+    .swiss-floorball-plugin:not([data-sfa-theme="light"]) .game-score {
         color: var(--sfa-sys-color-primary);
     }
 }
@@ -930,6 +886,8 @@
     --sfa-sys-color-on-surface-variant: #b0b7bf;
     --sfa-sys-color-surface-container: #1c2024;
     --sfa-sys-color-outline: #3a4048;
+    --sfa-sys-color-info-container: #1f2a35;
+    --sfa-sys-color-on-info-container: #e3e6ea;
     --sfa-sys-color-focus-ring: #8ab4f8;
     --sfa-light-bg: #1c2024;
     --sfa-border: #3a4048;
@@ -975,8 +933,7 @@
     color: var(--sfa-sys-color-on-surface-variant);
 }
 
-.swiss-floorball-plugin[data-sfa-theme="dark"] .game-score,
-.swiss-floorball-plugin[data-sfa-theme="dark"] .sfa-section-title {
+.swiss-floorball-plugin[data-sfa-theme="dark"] .game-score {
     color: var(--sfa-sys-color-primary);
 }
 
@@ -1027,24 +984,9 @@
         margin-bottom: 16px;
     }
 
-    /* Improve calendar link styling */
+    /* Calendar link: full width on phones, styled like the other text buttons. */
     .swiss-floorball-plugin .sfa-calendar-link {
         display: block;
-        padding: 12px 16px;
-        background: linear-gradient(135deg, var(--sfa-primary) 0%, var(--sfa-primary-dark) 100%);
-        color: white !important;
-        text-align: center;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: 600;
-        box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
-        transition: all 0.3s ease;
-    }
-
-    .swiss-floorball-plugin .sfa-calendar-link:hover,
-    .swiss-floorball-plugin .sfa-calendar-link:active {
-        box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
-        transform: translateY(-2px);
     }
 
     /* Better empty state on mobile */
@@ -1072,9 +1014,11 @@
 
 /* Section title used in display templates */
 .sfa-section-title {
-    margin: 0 0 20px 0;
-    font-size: 20px;
-    color: var(--sfa-primary);
+    margin: 0 0 16px 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: var(--sfa-sys-line-height-tight);
+    color: var(--sfa-sys-color-on-surface);
 }
 
 /* Inline team logo in calendar/game rows */
@@ -1116,7 +1060,7 @@
 /* Widgets modelled on the official Swiss Unihockey web components (games, ranking, topscorers). */
 .swiss-floorball-plugin .sfa-widget {
     margin-bottom: 24px;
-    font-family: var(--sfa-sys-font-family);
+    font-family: inherit;
     color: var(--sfa-sys-color-on-surface);
     container: sfa-widget / inline-size;
 }
@@ -1147,14 +1091,16 @@
 }
 
 .swiss-floorball-plugin .sfa-btn {
-    min-height: 48px;
-    padding: 0 20px;
-    border: 0;
-    border-radius: var(--sfa-sys-shape-corner-xs);
-    background: var(--sfa-sys-color-primary);
-    color: var(--sfa-sys-color-on-primary);
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--sfa-sys-color-outline);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sfa-sys-color-primary);
     font: inherit;
-    font-weight: var(--sfa-sys-font-weight-bold);
+    font-size: var(--sfa-sys-font-size-body);
+    font-weight: 600;
+    transition: background-color 150ms ease, border-color 150ms ease;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -1175,9 +1121,15 @@
     text-decoration: none;
 }
 
+.swiss-floorball-plugin .sfa-btn:hover:not(:disabled):not(.sfa-btn--disabled) {
+    border-color: var(--sfa-sys-color-primary);
+    background: color-mix(in srgb, var(--sfa-sys-color-primary) 8%, transparent);
+}
+
 .swiss-floorball-plugin .sfa-btn:disabled,
 .swiss-floorball-plugin .sfa-btn--disabled {
-    opacity: 0.45;
+    color: var(--sfa-sys-color-on-surface-variant);
+    opacity: 0.5;
     cursor: not-allowed;
 }
 
@@ -1212,7 +1164,18 @@
 
 .swiss-floorball-plugin .sfa-data-table td.is-highlight,
 .swiss-floorball-plugin .sfa-data-table tr.is-highlight td {
-    font-weight: var(--sfa-sys-font-weight-bold);
+    font-weight: 600;
+}
+
+/* In a ranking the highlighted row is the own team: a club-colour bar and a light tint. Game lists highlight a
+   whole matchday, so they keep the bold text only. */
+.swiss-floorball-plugin .sfa-data-table tbody tr.is-highlight:has(> td.sfa-col-rank) {
+    background-color: var(--sfa-sys-color-surface-container);
+    background-color: color-mix(in srgb, var(--sfa-sys-color-primary) 9%, transparent);
+}
+
+.swiss-floorball-plugin .sfa-data-table tbody tr.is-highlight:has(> td.sfa-col-rank) > :first-child {
+    box-shadow: inset 3px 0 0 var(--sfa-sys-color-primary);
 }
 
 .swiss-floorball-plugin .sfa-align-right {
@@ -1226,8 +1189,7 @@
 }
 
 .swiss-floorball-plugin .sfa-data-table a {
-    color: var(--sfa-sys-color-primary);
-    font-weight: var(--sfa-sys-font-weight-bold);
+    color: inherit;
     text-decoration: none;
 }
 
@@ -1264,13 +1226,11 @@
 
 /* Mobiliar topscorer cards. */
 .swiss-floorball-plugin .sfa-topscorers__headline {
-    padding: 28px 16px;
-    margin-bottom: 16px;
-    background: var(--sfa-sys-color-primary);
-    color: var(--sfa-sys-color-on-primary);
-    font-size: var(--sfa-sys-font-size-headline);
-    font-weight: var(--sfa-sys-font-weight-bold);
-    text-align: center;
+    margin: 0 0 12px;
+    color: var(--sfa-sys-color-on-surface);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: var(--sfa-sys-line-height-tight);
 }
 
 .swiss-floorball-plugin .sfa-topscorers__list {
@@ -1283,10 +1243,10 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 16px;
-    border-left: 4px solid var(--sfa-sys-color-primary);
-    border-radius: var(--sfa-sys-shape-corner-xs);
-    background: var(--sfa-sys-color-surface-container);
+    padding: 12px 16px 12px 12px;
+    border: 1px solid var(--sfa-sys-color-outline);
+    border-radius: var(--sfa-sys-shape-corner-sm);
+    background: var(--sfa-sys-color-surface);
 }
 
 .swiss-floorball-plugin .sfa-topscorers__image {
@@ -1311,27 +1271,33 @@
 .swiss-floorball-plugin .sfa-topscorers__info h3 {
     margin: 0;
     font-size: var(--sfa-sys-font-size-title);
+    font-weight: 600;
+    line-height: var(--sfa-sys-line-height-tight);
 }
 
 .swiss-floorball-plugin .sfa-topscorers__info p {
     margin: 4px 0 0;
     color: var(--sfa-sys-color-on-surface-variant);
+    font-size: var(--sfa-sys-font-size-body);
 }
 
 .swiss-floorball-plugin .sfa-topscorers__points {
-    text-align: center;
+    text-align: right;
 }
 
 .swiss-floorball-plugin .sfa-topscorers__points strong {
     display: block;
     color: var(--sfa-sys-color-primary);
-    font-size: var(--sfa-sys-font-size-display);
-    line-height: 1;
+    font-family: var(--sfa-sys-font-family-figures);
+    font-size: 2.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 0.9;
 }
 
 .swiss-floorball-plugin .sfa-topscorers__points span {
+    color: var(--sfa-sys-color-on-surface-variant);
     font-size: var(--sfa-sys-font-size-label);
-    text-transform: uppercase;
 }
 
 /* Flat table style (default). Kept at the end of the file so it wins over the boxed and dark-mode table rules
@@ -1356,9 +1322,9 @@
 .swiss-floorball-plugin.sfa-table--flat .sfa-data-table th {
     position: static;
     padding: 12px 16px;
-    color: var(--sfa-table-header-color, var(--sfa-sys-color-on-surface));
-    font-size: var(--sfa-sys-font-size-body);
-    font-weight: var(--sfa-sys-font-weight-bold);
+    color: var(--sfa-table-header-color, var(--sfa-sys-color-on-surface-variant));
+    font-size: 0.8125rem;
+    font-weight: 600;
     text-transform: none;
     letter-spacing: 0;
     border-bottom: 2px solid var(--sfa-table-accent, var(--sfa-sys-color-primary));
@@ -1455,7 +1421,7 @@
 
     .swiss-floorball-plugin .sfa-table-wrap .sfa-data-table {
         min-width: 0;
-        font-size: var(--sfa-sys-font-size-label);
+        font-size: 0.875rem;
     }
 
     .swiss-floorball-plugin .sfa-table-wrap .sfa-data-table th,
@@ -1501,7 +1467,7 @@
 @container sfa-table (max-width: 280px) {
 
     .swiss-floorball-plugin .sfa-table-wrap .sfa-data-table {
-        font-size: 0.6875rem;
+        font-size: 0.8125rem;
     }
 }
 
@@ -1517,5 +1483,144 @@
 
     .swiss-floorball-plugin:not([data-sfa-theme="light"]) {
         padding: 8px;
+    }
+}
+
+/* Matchblatt: column roles (SWFL_Table_Data::get_column_roles()). The figures that answer "how did we play" and
+   "where do we stand" (score, rank, points) are set in the condensed scoreboard face; everything else stays quiet
+   in the theme font. Kept at the end of the file so these rules win over the table and container rules above. */
+.swiss-floorball-plugin .sfa-data-table .sfa-col-date,
+.swiss-floorball-plugin .sfa-data-table .sfa-col-num,
+.swiss-floorball-plugin .sfa-data-table .sfa-col-rank,
+.swiss-floorball-plugin .sfa-data-table .sfa-col-points {
+    font-variant-numeric: tabular-nums lining-nums;
+}
+
+.swiss-floorball-plugin .sfa-data-table th.sfa-col-num,
+.swiss-floorball-plugin .sfa-data-table td.sfa-col-num,
+.swiss-floorball-plugin .sfa-data-table th.sfa-col-rank,
+.swiss-floorball-plugin .sfa-data-table td.sfa-col-rank,
+.swiss-floorball-plugin .sfa-data-table th.sfa-col-points,
+.swiss-floorball-plugin .sfa-data-table td.sfa-col-points {
+    text-align: right;
+}
+
+.swiss-floorball-plugin .sfa-data-table td.sfa-col-date {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.swiss-floorball-plugin .sfa-data-table td.sfa-col-place {
+    color: var(--sfa-sys-color-on-surface-variant);
+    font-size: 0.8125rem;
+}
+
+.swiss-floorball-plugin .sfa-data-table td.sfa-col-home,
+.swiss-floorball-plugin .sfa-data-table td.sfa-col-away,
+.swiss-floorball-plugin .sfa-data-table td.sfa-col-team {
+    font-weight: 500;
+}
+
+.swiss-floorball-plugin .sfa-data-table td.sfa-col-vs {
+    padding-left: 4px;
+    padding-right: 4px;
+    color: var(--sfa-sys-color-on-surface-variant);
+    text-align: center;
+}
+
+.swiss-floorball-plugin .sfa-data-table td.sfa-col-logo {
+    width: 28px;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+.swiss-floorball-plugin .sfa-data-table td.sfa-col-rank {
+    width: 2.5em;
+    color: var(--sfa-sys-color-on-surface-variant);
+    font-family: var(--sfa-sys-font-family-figures);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.swiss-floorball-plugin .sfa-data-table td.sfa-col-points {
+    color: var(--sfa-sys-color-on-surface);
+    font-family: var(--sfa-sys-font-family-figures);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.swiss-floorball-plugin .sfa-data-table tr.is-highlight td.sfa-col-rank,
+.swiss-floorball-plugin .sfa-data-table tr.is-highlight td.sfa-col-points {
+    color: var(--sfa-sys-color-primary);
+}
+
+.swiss-floorball-plugin .sfa-data-table td.sfa-col-score {
+    white-space: nowrap;
+}
+
+/* The score link stacks the score above the period scores. */
+.swiss-floorball-plugin .sfa-data-table td.sfa-col-score a {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.swiss-floorball-plugin .sfa-score {
+    display: block;
+    color: var(--sfa-sys-color-primary);
+    font-family: var(--sfa-sys-font-family-figures);
+    font-size: 1.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: 0.01em;
+    line-height: 1;
+}
+
+.swiss-floorball-plugin .sfa-score__detail {
+    display: block;
+    margin-top: 2px;
+    color: var(--sfa-sys-color-on-surface-variant);
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Text buttons of the widgets and the calendar link share one look. */
+.swiss-floorball-plugin .sfa-calendar-subscribe {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--sfa-sys-color-outline);
+    border-radius: 6px;
+    color: var(--sfa-sys-color-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.swiss-floorball-plugin .sfa-calendar-subscribe:hover {
+    border-color: var(--sfa-sys-color-primary);
+}
+
+.swiss-floorball-plugin .sfa-calendar-subscribe:focus-visible {
+    outline: 2px solid var(--sfa-sys-color-focus-ring);
+    outline-offset: 2px;
+}
+
+.swiss-floorball-plugin .sfa-data-table a:hover {
+    border-bottom-color: var(--sfa-sys-color-primary);
+}
+
+@container sfa-table (max-width: 520px) {
+
+    .swiss-floorball-plugin .sfa-score {
+        font-size: 1.375rem;
+    }
+
+    .swiss-floorball-plugin .sfa-data-table td.sfa-col-rank,
+    .swiss-floorball-plugin .sfa-data-table td.sfa-col-points {
+        font-size: 1.125rem;
     }
 }

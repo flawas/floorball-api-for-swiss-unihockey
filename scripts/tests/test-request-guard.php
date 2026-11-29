@@ -5,6 +5,11 @@
  * @package SWFL
  */
 
+// Loaded by run.php after bootstrap.php, which defines ABSPATH on the command line only.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 swfl_test(
 	'guard: a required ID is a whole number from 1 to 10 million',
 	function () {

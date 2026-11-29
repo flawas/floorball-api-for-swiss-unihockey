@@ -59,10 +59,8 @@ if ( ! current_user_can( 'manage_options' ) ) {
 	}
 	?>
 
-	<div class="sfa-form-section">
-		<h2><?php esc_html_e( 'Plugin settings', 'swiss-floorball-api' ); ?></h2>
+	<div class="sfa-form-section sfa-settings-sections">
 		<?php settings_errors(); ?>
-		<p class="sfa-helper-text"><?php esc_html_e( 'Enter the information the plugin needs to connect to the Swiss Floorball API.', 'swiss-floorball-api' ); ?></p>
 
 		<form method="POST" action="options.php" id="sfa-settings-form" class="sfa-autosave">
 			<?php

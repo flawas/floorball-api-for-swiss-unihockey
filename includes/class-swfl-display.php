@@ -34,11 +34,17 @@ class SWFL_Display {
 	 * Render an error banner for failed or empty API responses.
 	 *
 	 * @since 1.0.0
+	 * @since 2.3.0 Added `$is_info` for notices that explain a limit instead of reporting a failure.
 	 *
 	 * @param string $message Already translated message (escaped here, late).
+	 * @param bool   $is_info Optional. Show a neutral notice (role status) instead of an error (role alert).
 	 * @return void
 	 */
-	private static function render_error_notice( $message ) {
+	private static function render_error_notice( $message, $is_info = false ) {
+		if ( $is_info ) {
+			echo '<div class="sfa-info-box sfa-info-box--info" role="status"><p>' . wp_kses( SWFL_Icons::get( 'info' ), SWFL_Icons::allowed_html() ) . ' ' . esc_html( $message ) . '</p></div>';
+			return;
+		}
 		echo '<div class="sfa-info-box sfa-info-box--danger" role="alert"><p>' . wp_kses( SWFL_Icons::get( 'error' ), SWFL_Icons::allowed_html() ) . ' ' . esc_html( $message ) . '</p></div>';
 	}
 
@@ -55,7 +61,7 @@ class SWFL_Display {
 	 */
 	public static function render_fetch_error( $api_response ) {
 		if ( is_wp_error( $api_response ) && 'swfl_endpoint_unavailable' === $api_response->get_error_code() ) {
-			self::render_error_notice( __( 'This data is not available in the free API. It is only available through the Partner API, which can be enabled in the plugin settings.', 'swiss-floorball-api' ) );
+			self::render_error_notice( __( 'This data is not available in the free API. It is only available through the Partner API, which can be enabled in the plugin settings.', 'swiss-floorball-api' ), true );
 			return;
 		}
 		if ( is_wp_error( $api_response ) && in_array( $api_response->get_error_code(), array( 'swfl_partner_credentials', 'swfl_partner_auth' ), true ) ) {
@@ -347,7 +353,7 @@ class SWFL_Display {
 			<caption class="sfa-visually-hidden"><?php esc_html_e( 'Seasons', 'swiss-floorball-api' ); ?></caption>
 			<thead>
 				<tr>
-					<th scope="col"><?php esc_html_e( 'Club name', 'swiss-floorball-api' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Season', 'swiss-floorball-api' ); ?></th>
 					<th scope="col"><?php esc_html_e( 'Season ID', 'swiss-floorball-api' ); ?></th>
 				</tr>
 			</thead>
@@ -358,7 +364,7 @@ class SWFL_Display {
 					$season_id = $entry['set_in_context']['season'];
 					?>
 					<tr>
-						<td data-label="<?php esc_attr_e( 'Club name', 'swiss-floorball-api' ); ?>"><?php echo esc_html( $name ); ?></td>
+						<td data-label="<?php esc_attr_e( 'Season', 'swiss-floorball-api' ); ?>"><?php echo esc_html( $name ); ?></td>
 						<td data-label="<?php esc_attr_e( 'Season ID', 'swiss-floorball-api' ); ?>"><?php echo esc_html( $season_id ); ?></td>
 					</tr>
 					<?php

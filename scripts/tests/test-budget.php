@@ -5,6 +5,11 @@
  * @package SWFL
  */
 
+// Loaded by run.php after bootstrap.php, which defines ABSPATH on the command line only.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 swfl_test(
 	'budget: admins and an unlimited setting are exempt, the filter wins, leaving ends the state',
 	function () {

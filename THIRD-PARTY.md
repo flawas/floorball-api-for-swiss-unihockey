@@ -20,10 +20,11 @@ Icons in `public/icons/`:
 The icon path data embedded in `includes/class-swfl-icons.php`
 originates from the same Material icon set (also Apache 2.0).
 
-## Roboto (Google Fonts)
+## Barlow Condensed (Google Fonts)
 
-* Source: https://github.com/google/fonts/tree/main/ofl/roboto
-* Copyright: 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
+* Source: https://github.com/jpt/barlow (served by Google Fonts as `barlowcondensed/v13`, weight 600, Latin)
+* Copyright: 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 * License: SIL Open Font License 1.1 (https://openfontlicense.org), full text in `fonts/OFL.txt`
-* Files: `fonts/roboto-v51-latin.woff2`, `fonts/roboto-v51-latin-ext.woff2` (variable font, Latin and Latin Extended, unchanged)
-* The fonts are served from the plugin itself; no request to Google is made.
+* File: `fonts/barlow-condensed-600-digits.woff2`, reduced with `pyftsubset` to the characters of scores and
+  table figures (digits, space, `( ) + , - . :`, en dash, minus sign) and the features `tnum`, `lnum`, `kern`
+* The font is served from the plugin itself; no request to Google is made.

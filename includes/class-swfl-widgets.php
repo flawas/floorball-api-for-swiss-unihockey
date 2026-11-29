@@ -254,6 +254,7 @@ class SWFL_Widgets {
 			'headers' => $headers,
 			'labels'  => $labels,
 			'minor'   => SWFL_Table_Data::get_minor_columns( $labels ),
+			'roles'   => SWFL_Table_Data::get_column_roles( $labels ),
 			'count'   => $col_count,
 		);
 		?>
@@ -267,7 +268,8 @@ class SWFL_Widgets {
 	 * Render the table element: caption, header row and one row per game.
 	 *
 	 * @since 2.0.1
-	 * @param array $columns Column data: headers, labels, minor (hidden-when-narrow classes) and count.
+	 * @param array $columns Column data: headers, labels, minor (hidden-when-narrow classes), roles (column role
+	 *                       classes) and count.
 	 * @param array $rows    Rows.
 	 * @param array $args    Table arguments of render_table().
 	 * @return void
@@ -302,9 +304,10 @@ class SWFL_Widgets {
 	}
 
 	/**
-	 * Print the class attribute of a header cell: right alignment and the hidden-when-narrow class.
+	 * Print the class attribute of a header cell: right alignment, the column role and the hidden-when-narrow class.
 	 *
 	 * @since 2.0.1
+	 * @since 2.3.0 Adds the column role.
 	 * @param array $columns Column data, see render_table_element().
 	 * @param int   $i       Column index.
 	 * @return void
@@ -313,6 +316,9 @@ class SWFL_Widgets {
 		$classes = array();
 		if ( isset( $columns['headers'][ $i ]['align'] ) && 'r' === $columns['headers'][ $i ]['align'] ) {
 			$classes[] = 'sfa-align-right';
+		}
+		if ( isset( $columns['roles'][ $i ] ) ) {
+			$classes[] = $columns['roles'][ $i ];
 		}
 		if ( isset( $columns['minor'][ $i ] ) ) {
 			$classes[] = $columns['minor'][ $i ];
@@ -369,7 +375,8 @@ class SWFL_Widgets {
 				$align = isset( $columns['headers'][ $i ]['align'] ) ? $columns['headers'][ $i ]['align'] : '';
 				$label = isset( $columns['labels'][ $i ] ) ? $columns['labels'][ $i ] : '';
 				$minor = isset( $columns['minor'][ $i ] ) ? $columns['minor'][ $i ] : '';
-				self::render_cell( $cell, $label, $game_id, $align, $minor );
+				$role  = isset( $columns['roles'][ $i ] ) ? $columns['roles'][ $i ] : '';
+				self::render_cell( $cell, $label, $game_id, $align, trim( $role . ' ' . $minor ) );
 			}
 			if ( $args['admin_links'] ) {
 				self::render_admin_link_cell( $game_id );
@@ -404,12 +411,16 @@ class SWFL_Widgets {
 	/**
 	 * Render one table cell: text or club logo, linked to the game where it carries game data.
 	 *
+	 * A result cell (class `sfa-col-score`) prints the score and the period scores in two spans, so the score can be
+	 * set large and the periods small.
+	 *
 	 * @since 1.1.0
+	 * @since 2.3.0 `$minor` also carries the column role; result cells split score and periods.
 	 * @param array  $cell    Cell.
 	 * @param string $label   Column label, used as the mobile data-label.
 	 * @param int    $game_id Game id of the row, 0 when none.
 	 * @param string $align   Column alignment (`l`, `r`, `c`).
-	 * @param string $minor   Class of a column that is hidden when the table gets narrow, empty otherwise.
+	 * @param string $minor   Column classes: the role and the hidden-when-narrow class, empty when none.
 	 * @return void
 	 */
 	private static function render_cell( $cell, $label, $game_id, $align, $minor = '' ) {
@@ -450,8 +461,14 @@ class SWFL_Widgets {
 		if ( $is_link ) {
 			echo '<a href="' . esc_url( self::GAME_LINK_BASE . $game_id ) . '" target="_blank" rel="noopener noreferrer">';
 		}
+		$score = false !== strpos( ' ' . $minor . ' ', ' sfa-col-score ' ) ? SWFL_Table_Data::split_score( $text ) : null;
 		if ( '' !== $image ) {
 			echo '<span class="sfa-logo-cell"><img class="sfa-club-logo" src="' . esc_url( $image ) . '" alt="" loading="lazy" width="28" height="28" /></span>';
+		} elseif ( null !== $score ) {
+			echo '<span class="sfa-score">' . esc_html( $score['score'] ) . '</span>';
+			if ( '' !== $score['detail'] ) {
+				echo ' <span class="sfa-score__detail">' . esc_html( $score['detail'] ) . '</span>';
+			}
 		} else {
 			echo esc_html( $text );
 		}

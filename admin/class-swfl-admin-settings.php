@@ -26,6 +26,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SWFL_Admin_Settings {
 
 	/**
+	 * Name of the checkbox that removes the stored Partner API secret (not an option of its own).
+	 *
+	 * @since 2.3.0
+	 * @var   string
+	 */
+	const SECRET_REMOVE_FIELD = 'swfl_api_secret_remove';
+
+	/**
 	 * Register and build fields
 	 *
 	 * @since    1.0.0
@@ -36,32 +44,31 @@ class SWFL_Admin_Settings {
 		 * Second, add_settings_field
 		 * Third, register_setting
 		 */
-		add_settings_section(
-			// ID used to identify this section and with which to register options.
-			'swfl_general_section',
-			// Title to be displayed on the administration page.
-			__( 'Settings', 'swiss-floorball-api' ),
-			// Callback used to render the description of the section.
-			array( $this, 'settings_page_display_general_account' ),
-			// Page on which to add this section of options.
-			'swfl_general_settings'
+		// One section per topic, so the long settings page reads as a few short groups with their own heading.
+		$sections = array(
+			'swfl_connection_section' => array( __( 'Connection', 'swiss-floorball-api' ), $this->get_connection_fields() ),
+			'swfl_appearance_section' => array( __( 'Appearance', 'swiss-floorball-api' ), $this->get_appearance_fields() ),
+			'swfl_table_section'      => array( __( 'Tables', 'swiss-floorball-api' ), $this->get_table_fields() ),
+			'swfl_request_section'    => array( __( 'Requests and limits', 'swiss-floorball-api' ), $this->get_request_fields() ),
+			'swfl_cache_section'      => array( __( 'Cache', 'swiss-floorball-api' ), array_merge( $this->get_cache_fields(), $this->get_warmup_fields() ) ),
 		);
 
-		$fields = array_merge(
-			$this->get_connection_fields(),
-			$this->get_appearance_fields(),
-			$this->get_table_fields(),
-			$this->get_request_fields(),
-			$this->get_cache_fields(),
-			$this->get_warmup_fields()
-		);
+		$fields = array();
+		foreach ( $sections as $section_id => $section ) {
+			add_settings_section( $section_id, $section[0], '__return_null', 'swfl_general_settings' );
+			foreach ( $section[1] as $field ) {
+				$field['section'] = $section_id;
+				$fields[]         = $field;
+			}
+		}
+
 		foreach ( $fields as $field ) {
 			add_settings_field(
 				$field['args']['id'],
 				$field['label'],
 				array( $this, 'settings_page_render_settings_field' ),
 				'swfl_general_settings',
-				'swfl_general_section',
+				$field['section'],
 				$field['args']
 			);
 
@@ -162,7 +169,12 @@ class SWFL_Admin_Settings {
 				'args'     => $this->input_args(
 					'swfl_api_secret',
 					'password',
-					array( 'description' => __( 'The API secret that belongs to the API key above. Both are required; it is stored in the database and never shown on the website.', 'swiss-floorball-api' ) )
+					array(
+						'description'  => __( 'The API secret that belongs to the API key above. Both are required. It is stored in the database and never shown again, not even here: leave the field empty to keep the stored secret.', 'swiss-floorball-api' ),
+						'hide_value'   => true,
+						// Without this the browser fills in the saved WordPress password, and the autosave would store it as the secret.
+						'autocomplete' => 'new-password',
+					)
 				),
 				'sanitize' => array( $this, 'sanitize_partner_secret' ),
 			),
@@ -690,24 +702,35 @@ class SWFL_Admin_Settings {
 	}
 
 	/**
-	 * Sanitize the Partner API secret and drop the cached token so a new secret is used.
+	 * Sanitize the Partner API secret and drop the cached token when the secret changes.
 	 *
 	 * Unlike sanitize_text_field() this keeps every printable character (tags, percent sequences and inner
 	 * whitespace can all be part of a valid secret). Only control characters and surrounding whitespace go,
-	 * which no secret contains and which a copy and paste commonly adds. The value is never printed unescaped:
-	 * it is sent in the body of the token request and shown through esc_attr().
+	 * which no secret contains and which a copy and paste commonly adds. The settings page never prints the
+	 * stored secret, so its field is submitted empty: an empty value keeps the stored secret, and only the
+	 * checkbox "Remove the stored secret" (SECRET_REMOVE_FIELD) clears it. Since 2.3.0 the same holds for
+	 * update_option() with an empty value; delete_option() still removes the secret.
 	 *
 	 * @since 2.0.2
+	 * @since 2.3.0 An empty value keeps the stored secret.
 	 *
 	 * @param mixed $value Raw submitted value.
 	 * @return string Secret without control characters and surrounding whitespace.
 	 */
 	public function sanitize_partner_secret( $value ) {
-		delete_transient( SWFL_Client::TOKEN_TRANSIENT );
-		if ( ! is_scalar( $value ) ) {
-			return '';
+		$stored = (string) get_option( 'swfl_api_secret', '' );
+		$secret = is_scalar( $value ) ? trim( (string) preg_replace( '/[\x00-\x1F\x7F]/', '', (string) $value ) ) : '';
+		if ( '' === $secret ) {
+			// options.php has checked the nonce and the capability of the settings form before it sanitizes.
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$remove = isset( $_POST[ self::SECRET_REMOVE_FIELD ] ) && '1' === sanitize_text_field( wp_unslash( $_POST[ self::SECRET_REMOVE_FIELD ] ) );
+			$secret = $remove ? '' : $stored;
 		}
-		return trim( preg_replace( '/[\x00-\x1F\x7F]/', '', (string) $value ) );
+		if ( $secret !== $stored ) {
+			delete_transient( SWFL_Client::TOKEN_TRANSIENT );
+		}
+
+		return $secret;
 	}
 
 	/**
@@ -895,13 +918,26 @@ class SWFL_Admin_Settings {
 	/**
 	 * Render a text-like input, optionally with a prepended label and a hidden twin for disabled fields.
 	 *
+	 * A field with `hide_value` (the Partner API secret) is printed empty, with a placeholder and a remove checkbox
+	 * while a value is stored, so the stored value never reaches the page.
+	 *
 	 * @since 2.0.1
+	 * @since 2.3.0 Supports `hide_value` and `autocomplete`.
 	 * @param array $args  Field definition.
 	 * @param mixed $value Stored value.
 	 */
 	private function render_text_input( $args, $value ) {
+		$has_hidden_value = false;
+		if ( ! empty( $args['hide_value'] ) ) {
+			$has_hidden_value = '' !== (string) $value;
+			if ( $has_hidden_value ) {
+				$args['placeholder'] = __( 'Stored – leave empty to keep it', 'swiss-floorball-api' );
+			}
+			$value = '';
+		}
+
 		$extras = array();
-		foreach ( array( 'step', 'max', 'min', 'placeholder' ) as $attribute ) {
+		foreach ( array( 'step', 'max', 'min', 'placeholder', 'autocomplete' ) as $attribute ) {
 			if ( isset( $args[ $attribute ] ) ) {
 				$extras[] = $attribute . '="' . esc_attr( $args[ $attribute ] ) . '"';
 			}
@@ -939,21 +975,30 @@ class SWFL_Admin_Settings {
 				'div'   => array( 'class' => true ),
 				'span'  => array( 'class' => true ),
 				'input' => array(
-					'type'        => true,
-					'id'          => true,
-					'name'        => true,
-					'size'        => true,
-					'value'       => true,
-					'disabled'    => true,
-					'required'    => true,
-					'checked'     => true,
-					'step'        => true,
-					'max'         => true,
-					'min'         => true,
-					'placeholder' => true,
+					'type'         => true,
+					'id'           => true,
+					'name'         => true,
+					'size'         => true,
+					'value'        => true,
+					'disabled'     => true,
+					'required'     => true,
+					'checked'      => true,
+					'step'         => true,
+					'max'          => true,
+					'min'          => true,
+					'placeholder'  => true,
+					'autocomplete' => true,
 				),
 			)
 		);
+
+		if ( $has_hidden_value ) {
+			printf(
+				'<br /><label for="%1$s"><input type="checkbox" id="%1$s" name="%1$s" value="1" /> %2$s</label>',
+				esc_attr( self::SECRET_REMOVE_FIELD ),
+				esc_html__( 'Remove the stored secret', 'swiss-floorball-api' )
+			);
+		}
 	}
 
 	/**
