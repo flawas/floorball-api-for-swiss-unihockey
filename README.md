@@ -21,7 +21,7 @@
 **Donate link:** https://www.paypal.me/flaviowaser  
 **Tags:** floorball, api, swiss floorball, unihockey, sports  
 **Requires at least:** 5.0  
-**Tested up to:** 7.1  
+**Tested up to:** 7.2  
 **Requires PHP:** 8.2  
 **Stable tag:** 2.1.2  
 **License:** GPLv2 or later  

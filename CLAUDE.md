@@ -115,12 +115,13 @@ centralized outside that split:
   `SWFL_Widgets` (widget output and REST routes) with `SWFL_Table_Data`
   (reading and paging grid rows) and `SWFL_Calendar` (iCalendar feed), and
   `SWFL_Theme` (theme, seed colour and table colour CSS).
-- `public/class-swfl-public.php` — registers all `swfl-*` shortcodes;
-  each shortcode callback just sanitizes attributes (`absint()` on IDs) and delegates straight to a
-  `SWFL_Display::render_*` method, wrapped in an output buffer inside a
-  `.swiss-floorball-plugin` div. Styles/scripts (`public/class-swfl-public-assets.php`)
-  are only enqueued when `page_has_shortcode()` detects one of the registered shortcodes in the current
-  post content.
+- `public/class-swfl-public.php` — registers all `swfl-*` shortcodes from the single list
+  `SWFL_Public::SHORTCODES` (tag => callback); each shortcode callback just sanitizes attributes (`absint()`
+  on IDs) and delegates straight to a `SWFL_Display::render_*` method, wrapped in an output buffer inside a
+  `.swiss-floorball-plugin` div (`open_wrapper()`). Styles/scripts (`public/class-swfl-public-assets.php`)
+  are enqueued in the head when `page_has_shortcode()` finds a shortcode in the current post content, and
+  otherwise by `open_wrapper()` when a shortcode renders elsewhere (archives, block theme templates). The
+  public side loads no jQuery; `swfl-widgets.js` is plain JavaScript, deferred.
 - `admin/class-swfl-admin.php` — settings page (Club ID, season) plus
   "helper" admin pages (Liga, Clubs, Spiele/Matches, Saison) that call the same `Display::render_*`
   methods to let admins browse/discover IDs (league, game_class, group, team, game) needed for

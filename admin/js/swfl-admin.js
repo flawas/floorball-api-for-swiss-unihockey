@@ -29,7 +29,7 @@
 	 * practising this, we should strive to set a better example in our own work.
 	 */
 
-	$(document).ready(function () {
+	$(function () {
 		// Save the settings form automatically, so no save button is needed.
 		const settingsForm = $('#sfa-settings-form');
 		const statusEl = $('#sfa-autosave-status');
@@ -123,8 +123,8 @@
 
 				dataTable.find('tbody tr').each(function () {
 					const $row = $(this);
-					const teamName = $row.find('td:first').text().toLowerCase();
-					const teamId = $row.find('td:last').text().toLowerCase();
+					const teamName = $row.find('td').first().text().toLowerCase();
+					const teamId = $row.find('td').last().text().toLowerCase();
 
 					if (teamName.includes(searchTerm) || teamId.includes(searchTerm)) {
 						$row.show();

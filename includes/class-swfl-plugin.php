@@ -192,12 +192,11 @@ class SWFL_Plugin {
 	 */
 	private function define_public_hooks() {
 
-		$plugin_public = new SWFL_Public( $this->get_plugin_name(), $this->get_version() );
-		$plugin_public->register_shortcodes();
 		$plugin_assets = new SWFL_Public_Assets( $this->get_plugin_name(), $this->get_version() );
+		$plugin_public = new SWFL_Public( $this->get_plugin_name(), $this->get_version(), $plugin_assets );
+		$plugin_public->register_shortcodes();
 
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_assets, 'enqueue_styles' );
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_assets, 'enqueue_scripts' );
+		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_assets, 'enqueue_assets' );
 		$this->loader->add_action( 'rest_api_init', 'SWFL_Widgets', 'register_routes' );
 		$this->loader->add_action( 'rest_api_init', 'SWFL_Rest', 'register_routes' );
 		$this->loader->add_action( 'widgets_init', 'SWFL_Game_Widget', 'register' );
