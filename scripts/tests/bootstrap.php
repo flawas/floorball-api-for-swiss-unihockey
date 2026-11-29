@@ -32,6 +32,23 @@ foreach ( array(
 }
 
 // ---------------------------------------------------------------------------
+// WordPress compat (wp-includes/compat.php)
+// ---------------------------------------------------------------------------
+// WordPress defines mb_substr() and mb_strlen() itself when PHP lacks mbstring (the php:8.6 Docker image
+// ships without it), so the plugin may rely on them and the tests provide the same UTF-8 fallbacks.
+if ( ! function_exists( 'mb_substr' ) ) {
+	function mb_substr( $string, $start, $length = null, $encoding = null ) {
+		preg_match_all( '/./us', (string) $string, $chars );
+		return implode( '', array_slice( $chars[0], $start, $length ) );
+	}
+}
+if ( ! function_exists( 'mb_strlen' ) ) {
+	function mb_strlen( $string, $encoding = null ) {
+		return (int) preg_match_all( '/./us', (string) $string );
+	}
+}
+
+// ---------------------------------------------------------------------------
 // WordPress classes
 // ---------------------------------------------------------------------------
 class WP_Error {

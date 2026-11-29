@@ -37,7 +37,7 @@ add_filter(
 - Neue API-Aufrufe immer über `SWFL_Client::fetch_data()`, nie direkt `wp_remote_get`. Der Client wählt die Quelle (Free/Partner) selbst. Prüfe bei neuen Endpunkten, ob die Free-API sie anbietet; sonst zeigt `swfl_endpoint_unavailable` den Partner-Hinweis.
 - Neue Ausgabe als statische `render_*`-Methode in `SWFL_Display`; Ausgabe escapen, Strings mit Textdomain `swiss-floorball-api`.
 - Interaktive Widgets (Navigation per JavaScript) liegen in `SWFL_Widgets` mit REST-Route (`swfl/v1`) und `public/js/swfl-widgets.js`.
-- Neuer Shortcode: in `register_shortcodes()` registrieren, Callback mit `shortcode_atts()` und `absint()`, und den Namen in `page_has_shortcode()` aufnehmen (sonst werden Assets nicht geladen).
+- Neuer Shortcode: Tag und Callback in `SWFL_Public::SHORTCODES` eintragen (daraus werden die Shortcodes registriert und im Inhalt erkannt), Callback mit `shortcode_atts()` und `absint()`, Ausgabe über `open_wrapper()` (lädt die Assets nach, wenn der Shortcode ausserhalb des Beitragsinhalts steht).
 
 ## Lokale Entwicklung
 

@@ -44,16 +44,56 @@ class SWFL_Public {
 	private $version;
 
 	/**
+	 * Every shortcode of the plugin, by tag, with the name of its callback.
+	 *
+	 * The single list both for registering the shortcodes and for detecting them in the post content.
+	 *
+	 * @since 2.1.3
+	 * @var   array<string, string>
+	 */
+	const SHORTCODES = array(
+		'swfl-club-teams'         => 'get_club_teams_func',
+		'swfl-club-games'         => 'get_club_games_func',
+		'swfl-team-games'         => 'get_team_games_func',
+		'swfl-clubs'              => 'get_clubs_func',
+		'swfl-calendars'          => 'get_calendars_func',
+		'swfl-cups'               => 'get_cups_func',
+		'swfl-groups'             => 'get_groups_func',
+		'swfl-teams'              => 'get_teams_func',
+		'swfl-rankings'           => 'get_rankings_func',
+		'swfl-player'             => 'get_player_func',
+		'swfl-national-players'   => 'get_national_players_func',
+		'swfl-topscorers'         => 'get_topscorers_func',
+		'swfl-game-events'        => 'get_game_events_func',
+		'swfl-league-games'       => 'get_league_games_func',
+		'swfl-club-team-games'    => 'get_club_team_games_func',
+		'swfl-mobiliar-topscorer' => 'get_mobiliar_topscorer_func',
+		'swfl-next-game'          => 'get_next_game_func',
+		'swfl-last-result'        => 'get_last_result_func',
+	);
+
+	/**
+	 * The public styles and scripts, enqueued when a shortcode renders.
+	 *
+	 * @since 2.1.3
+	 * @var   SWFL_Public_Assets|null
+	 */
+	private $assets;
+
+	/**
 	 * Initialize the class and set its properties.
 	 *
 	 * @since    1.0.0
-	 * @param      string $plugin_name       The name of the plugin.
-	 * @param      string $version    The version of this plugin.
+	 * @since    2.1.3 Added the $assets parameter.
+	 * @param string                  $plugin_name The name of the plugin.
+	 * @param string                  $version     The version of this plugin.
+	 * @param SWFL_Public_Assets|null $assets      Optional. The public assets, enqueued when a shortcode renders.
 	 */
-	public function __construct( $plugin_name, $version ) {
+	public function __construct( $plugin_name, $version, $assets = null ) {
 
 		$this->plugin_name = $plugin_name;
 		$this->version     = $version;
+		$this->assets      = $assets;
 	}
 
 	/**
@@ -63,6 +103,11 @@ class SWFL_Public {
 	 * @return void
 	 */
 	private function open_wrapper() {
+		// A shortcode outside the post content (archive, block theme template, page builder) is not detected in
+		// advance, so the assets are enqueued here as well; WordPress prints late styles and scripts in the footer.
+		if ( null !== $this->assets ) {
+			$this->assets->enqueue();
+		}
 		$classes = 'swiss-floorball-plugin sfa-table--' . SWFL_Theme::get_table_style();
 		if ( SWFL_Theme::is_table_striped() ) {
 			$classes .= ' sfa-table--striped';
@@ -71,30 +116,15 @@ class SWFL_Public {
 	}
 
 	/**
-	 * Registers all shortcodes at once
+	 * Registers all shortcodes at once.
 	 *
+	 * @since  1.0.0
 	 * @return void
 	 */
 	public function register_shortcodes() {
-
-		add_shortcode( 'swfl-club-teams', array( $this, 'get_club_teams_func' ) );
-		add_shortcode( 'swfl-club-games', array( $this, 'get_club_games_func' ) );
-		add_shortcode( 'swfl-team-games', array( $this, 'get_team_games_func' ) );
-		add_shortcode( 'swfl-clubs', array( $this, 'get_clubs_func' ) );
-		add_shortcode( 'swfl-calendars', array( $this, 'get_calendars_func' ) );
-		add_shortcode( 'swfl-cups', array( $this, 'get_cups_func' ) );
-		add_shortcode( 'swfl-groups', array( $this, 'get_groups_func' ) );
-		add_shortcode( 'swfl-teams', array( $this, 'get_teams_func' ) );
-		add_shortcode( 'swfl-rankings', array( $this, 'get_rankings_func' ) );
-		add_shortcode( 'swfl-player', array( $this, 'get_player_func' ) );
-		add_shortcode( 'swfl-national-players', array( $this, 'get_national_players_func' ) );
-		add_shortcode( 'swfl-topscorers', array( $this, 'get_topscorers_func' ) );
-		add_shortcode( 'swfl-game-events', array( $this, 'get_game_events_func' ) );
-		add_shortcode( 'swfl-league-games', array( $this, 'get_league_games_func' ) );
-		add_shortcode( 'swfl-club-team-games', array( $this, 'get_club_team_games_func' ) );
-		add_shortcode( 'swfl-mobiliar-topscorer', array( $this, 'get_mobiliar_topscorer_func' ) );
-		add_shortcode( 'swfl-next-game', array( $this, 'get_next_game_func' ) );
-		add_shortcode( 'swfl-last-result', array( $this, 'get_last_result_func' ) );
+		foreach ( self::SHORTCODES as $tag => $callback ) {
+			add_shortcode( $tag, array( $this, $callback ) );
+		}
 	}
 
 	/**

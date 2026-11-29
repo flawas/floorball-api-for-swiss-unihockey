@@ -42,6 +42,14 @@ class SWFL_Public_Assets {
 	private $version;
 
 	/**
+	 * Whether the assets are already enqueued in this request.
+	 *
+	 * @since 2.1.3
+	 * @var   bool
+	 */
+	private $enqueued = false;
+
+	/**
 	 * Initialize the class and set its properties.
 	 *
 	 * @since 2.0.1
@@ -54,9 +62,10 @@ class SWFL_Public_Assets {
 	}
 
 	/**
-	 * Register the stylesheets for the public-facing side of the site.
+	 * Whether the current page uses a plugin shortcode in its content or shows the plugin widget.
 	 *
-	 * @since    1.0.0
+	 * @since  1.0.0
+	 * @return bool
 	 */
 	private function page_has_shortcode() {
 		// A sidebar widget is outside of the post content, so it is looked up on its own.
@@ -67,27 +76,7 @@ class SWFL_Public_Assets {
 		if ( ! is_a( $post, 'WP_Post' ) ) {
 			return false;
 		}
-		$shortcodes = array(
-			'swfl-club-teams',
-			'swfl-club-games',
-			'swfl-team-games',
-			'swfl-clubs',
-			'swfl-calendars',
-			'swfl-cups',
-			'swfl-groups',
-			'swfl-teams',
-			'swfl-rankings',
-			'swfl-player',
-			'swfl-national-players',
-			'swfl-topscorers',
-			'swfl-game-events',
-			'swfl-league-games',
-			'swfl-club-team-games',
-			'swfl-mobiliar-topscorer',
-			'swfl-next-game',
-			'swfl-last-result',
-		);
-		foreach ( $shortcodes as $shortcode ) {
+		foreach ( array_keys( SWFL_Public::SHORTCODES ) as $shortcode ) {
 			if ( has_shortcode( $post->post_content, $shortcode ) ) {
 				return true;
 			}
@@ -96,14 +85,34 @@ class SWFL_Public_Assets {
 	}
 
 	/**
-	 * Register the stylesheets for the public-facing side of the site.
+	 * Enqueue the public styles and scripts on pages whose content uses a plugin shortcode.
 	 *
-	 * @since    1.0.0
+	 * Hooked to wp_enqueue_scripts, so the styles load in the head. Shortcodes elsewhere enqueue the assets
+	 * themselves when they render (see SWFL_Public::open_wrapper()).
+	 *
+	 * @since 2.1.3
+	 * @return void
 	 */
-	public function enqueue_styles() {
-		if ( ! $this->page_has_shortcode() ) {
+	public function enqueue_assets() {
+		if ( $this->page_has_shortcode() ) {
+			$this->enqueue();
+		}
+	}
+
+	/**
+	 * Enqueue the public styles and scripts, once per request.
+	 *
+	 * The guard keeps the inline colour CSS and the localized data from being added twice.
+	 *
+	 * @since 2.1.3
+	 * @return void
+	 */
+	public function enqueue() {
+		if ( $this->enqueued ) {
 			return;
 		}
+		$this->enqueued = true;
+
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/swfl-public.css', array(), $this->version, 'all' );
 		$seed_css = SWFL_Theme::get_seed_css();
 		if ( '' !== $seed_css ) {
@@ -113,19 +122,19 @@ class SWFL_Public_Assets {
 		if ( '' !== $table_css ) {
 			wp_add_inline_style( $this->plugin_name, wp_strip_all_tags( $table_css ) );
 		}
-	}
 
-	/**
-	 * Register the JavaScript for the public-facing side of the site.
-	 *
-	 * @since    1.0.0
-	 */
-	public function enqueue_scripts() {
-		if ( ! $this->page_has_shortcode() ) {
-			return;
-		}
-		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/swfl-public.js', array( 'jquery' ), $this->version, false );
-		wp_enqueue_script( $this->plugin_name . '-widgets', plugin_dir_url( __FILE__ ) . 'js/swfl-widgets.js', array(), $this->version, true );
+		// No jQuery on the public side: the widget script is plain JavaScript and runs deferred in the footer
+		// (WordPress before 6.3 reads the array as "in footer").
+		wp_enqueue_script(
+			$this->plugin_name . '-widgets',
+			plugin_dir_url( __FILE__ ) . 'js/swfl-widgets.js',
+			array(),
+			$this->version,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 		wp_localize_script(
 			$this->plugin_name . '-widgets',
 			'swflWidgets',

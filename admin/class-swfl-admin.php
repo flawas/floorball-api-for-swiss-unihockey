@@ -138,7 +138,7 @@ class SWFL_Admin {
 		// The file modification time is the version so browsers never serve a stale admin script after an update.
 		$script_path    = plugin_dir_path( __FILE__ ) . 'js/swfl-admin.js';
 		$script_version = file_exists( $script_path ) ? (string) filemtime( $script_path ) : $this->version;
-		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/swfl-admin.js', array( 'jquery', 'wp-color-picker' ), $script_version, false );
+		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/swfl-admin.js', array( 'jquery', 'wp-color-picker' ), $script_version, true );
 		wp_localize_script(
 			$this->plugin_name,
 			'swflAutosave',
