@@ -12,7 +12,7 @@ msgstr ""
 "Language: it_IT\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "POT-Creation-Date: 2026-10-21T19:36:26+00:00\n"
-"PO-Revision-Date: 2026-10-21 22:30+0200\n"
+"PO-Revision-Date: 2026-11-29 12:00+0100\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: swiss-floorball-api\n"
 
@@ -73,7 +73,7 @@ msgstr "API partner: chiave API"
 
 #: admin/class-swfl-admin-settings.php:156
 msgid "The API key issued to you by Swiss Unihockey for the Partner API. Used together with the API secret to request a short-lived access token."
-msgstr "La chiave API che Swiss Unihockey ha rilasciato per l’API partner. Insieme al segreto API serve a richiedere un token di accesso di breve durata."
+msgstr "La chiave API che Swiss Unihockey ti ha rilasciato per l’API partner. Insieme al segreto API serve a richiedere un token di accesso di breve durata."
 
 #: admin/class-swfl-admin-settings.php:161
 msgid "Partner API: API secret"
@@ -81,7 +81,7 @@ msgstr "API partner: segreto API"
 
 #: admin/class-swfl-admin-settings.php:165
 msgid "The API secret that belongs to the API key above. Both are required; it is stored in the database and never shown on the website."
-msgstr "Il segreto API che appartiene alla chiave qui sopra. Sono richiesti entrambi; viene salvato nel database e non viene mai mostrato sul sito."
+msgstr "Il segreto API che appartiene alla chiave qui sopra. Sono richiesti entrambi; il segreto viene salvato nel database e non viene mai mostrato sul sito."
 
 #: admin/class-swfl-admin-settings.php:170
 msgid "Club number"
@@ -153,7 +153,7 @@ msgstr "Colore d’accento delle tabelle"
 
 #: admin/class-swfl-admin-settings.php:268
 msgid "Line under the table header. Empty uses the seed or primary colour."
-msgstr "Linea sotto l’intestazione della tabella. Vuoto usa il colore di base o il colore principale."
+msgstr "Linea sotto l’intestazione della tabella. Se il campo è vuoto, si usa il colore di base o il colore principale."
 
 #: admin/class-swfl-admin-settings.php:271
 msgid "Table header text colour"
@@ -161,7 +161,7 @@ msgstr "Colore del testo dell’intestazione"
 
 #: admin/class-swfl-admin-settings.php:272
 msgid "Empty uses the normal text colour."
-msgstr "Vuoto usa il colore normale del testo."
+msgstr "Se il campo è vuoto, si usa il colore normale del testo."
 
 #: admin/class-swfl-admin-settings.php:275
 msgid "Table row divider colour"
@@ -169,7 +169,7 @@ msgstr "Colore dei separatori di riga"
 
 #: admin/class-swfl-admin-settings.php:276
 msgid "Thin line between rows. Empty uses the default outline colour."
-msgstr "Linea sottile tra le righe. Vuoto usa il colore di contorno predefinito."
+msgstr "Linea sottile tra le righe. Se il campo è vuoto, si usa il colore di contorno predefinito."
 
 #: admin/class-swfl-admin-settings.php:279
 msgid "Table row highlight colour"
@@ -177,7 +177,7 @@ msgstr "Colore di evidenziazione delle righe"
 
 #: admin/class-swfl-admin-settings.php:280
 msgid "Background of the hovered row. Empty is derived from the accent colour."
-msgstr "Sfondo della riga sotto il puntatore. Vuoto viene ricavato dal colore d’accento."
+msgstr "Sfondo della riga sotto il puntatore. Se il campo è vuoto, viene ricavato dal colore d’accento."
 
 #: admin/class-swfl-admin-settings.php:299
 msgid "Striped table rows"
@@ -205,7 +205,7 @@ msgstr "Richieste API al minuto"
 
 #: admin/class-swfl-admin-settings.php:363
 msgid "Site-wide limit for the uncached requests to the Swiss Unihockey API that the public REST routes may cause per clock minute (0-10000, default 120, 0 turns the limit off); every page of a long list counts. When it is used up, the routes answer from an expired cached copy if there is one, otherwise with 503 and Retry-After. Shortcode page views, the admin area, administrators and the cache warm-up are not limited. Parallel requests never exceed the limit; under heavy load a few may be refused just before it is reached. Can be overridden with the swfl_upstream_budget filter."
-msgstr "Limite per l’intero sito delle richieste non in cache all’API Swiss Unihockey che le route REST pubbliche possono causare al minuto (da 0 a 10000, predefinito 120, 0 disattiva il limite); conta ogni pagina di un elenco lungo. Quando è esaurito, le route rispondono con una copia scaduta dalla cache, se esiste, altrimenti con 503 e Retry-After. Le pagine con shortcode, l’area di amministrazione, gli amministratori e il preriscaldamento della cache non sono limitati. Le richieste parallele non superano mai il limite; sotto carico elevato alcune possono essere respinte poco prima di raggiungerlo. Può essere sovrascritto con il filtro swfl_upstream_budget."
+msgstr "Limite complessivo del sito per le richieste non in cache all’API Swiss Unihockey che le route REST pubbliche possono causare al minuto (da 0 a 10000, predefinito 120, 0 disattiva il limite); conta ogni pagina di un elenco lungo. Quando è esaurito, le route rispondono con una copia scaduta dalla cache, se esiste, altrimenti con 503 e Retry-After. Le pagine con shortcode, l’area di amministrazione, gli amministratori e il preriscaldamento della cache non sono limitati. Le richieste parallele non superano mai il limite; sotto carico elevato alcune possono essere respinte poco prima di raggiungerlo. Può essere sovrascritto con il filtro swfl_upstream_budget."
 
 #: admin/class-swfl-admin-settings.php:373
 msgid "Upstream requests per minute and visitor"
@@ -538,7 +538,7 @@ msgstr[1] "%d voci in cache sono state eliminate."
 #: admin/partials/swfl-admin-settings-display.php:54
 #, php-format
 msgid "The site-wide limit of %2$d upstream requests per minute was reached %1$s ago. Visitors received cached data or a \"temporarily unavailable\" answer. If this was normal traffic, raise \"Upstream requests per minute\" below."
-msgstr "Il limite di %2$d richieste API al minuto per l’intero sito è stato raggiunto %1$s fa. I visitatori hanno ricevuto dati dalla cache o una risposta «temporaneamente non disponibile». Se si trattava di traffico normale, aumentare «Richieste API al minuto» qui sotto."
+msgstr "Il limite complessivo di %2$d richieste API al minuto è stato raggiunto %1$s fa. I visitatori hanno ricevuto dati dalla cache o una risposta «temporaneamente non disponibile». Se si trattava di traffico normale, aumentare «Richieste API al minuto» qui sotto."
 
 #: admin/partials/swfl-admin-settings-display.php:63
 msgid "Plugin settings"
@@ -592,7 +592,7 @@ msgstr "indirizzo sconosciuto"
 #: admin/partials/swfl-admin-settings-display.php:105
 #, php-format
 msgid "Blocked, %s left"
-msgstr "Bloccato, ancora %s"
+msgstr "Bloccato, ancora per %s"
 
 #. translators: %s: how long ago, e.g. "12 minutes".
 #: admin/partials/swfl-admin-settings-display.php:108
