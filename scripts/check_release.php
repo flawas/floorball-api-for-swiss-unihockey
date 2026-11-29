@@ -5,9 +5,15 @@
  * Usage: php scripts/check_release.php [expected-version]
  *
  * Verifies that the plugin header, SWFL_VERSION, the README "Stable tag"
- * and the top changelog entry agree, that every PHP file has an ABSPATH guard, and that
+ * and the top changelog entry agree, that every PHP file has an ABSPATH guard (dev scripts: a CLI or
+ * ABSPATH guard), and that
  * translation functions use the correct text domain. Exit code 1 on any failure.
  */
+
+// Dev-only script: on a git install (no release ZIP) it is reachable over HTTP. Run it from the command line only.
+if ( 'cli' !== PHP_SAPI ) {
+	exit;
+}
 
 $root     = dirname( __DIR__ );
 $errors   = array();
@@ -58,7 +64,15 @@ $php_files = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $roo
 foreach ( $php_files as $file ) {
 	$path = $file->getPathname();
 	$rel  = substr( $path, strlen( $root ) + 1 );
-	if ( substr( $path, -4 ) !== '.php' || preg_match( '#^(\.git|\.github|scripts|graphify-out|vendor|verify_api\.php)#', $rel ) ) {
+	if ( substr( $path, -4 ) !== '.php' || preg_match( '#^(\.git|\.github|graphify-out|vendor)#', $rel ) ) {
+		continue;
+	}
+	// Dev scripts are not in the release ZIP, but a git install serves them over HTTP: each must refuse a web request.
+	if ( preg_match( '#^(scripts/|verify_api\.php$)#', $rel ) ) {
+		$src = file_get_contents( $path );
+		if ( strpos( $src, "'cli' !== PHP_SAPI" ) === false && strpos( $src, "defined( 'ABSPATH' )" ) === false ) {
+			$errors[] = "$rel: CLI- oder ABSPATH-Guard fehlt (Skript wäre per HTTP ausführbar)";
+		}
 		continue;
 	}
 	$src = file_get_contents( $path );

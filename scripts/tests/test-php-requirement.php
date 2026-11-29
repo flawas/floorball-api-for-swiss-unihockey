@@ -5,6 +5,11 @@
  * @package SWFL
  */
 
+// Loaded by run.php after bootstrap.php, which defines ABSPATH on the command line only.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 swfl_test(
 	'php requirement: 8.2.35, 8.3.36, 8.4.27, 8.5.12 and newer run, older releases and branches are paused',
 	function () {

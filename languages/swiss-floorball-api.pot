@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Swiss Floorball API 2.1.2\n"
-"Report-Msgid-Bugs-To: https://github.com/flawas/floorball-api-for-swiss-unihockey/issues\n"
+"Project-Id-Version: Swiss Floorball API 2.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/swiss-floorball-api\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-21T19:36:26+00:00\n"
+"POT-Creation-Date: 2026-11-29T13:45:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: swiss-floorball-api\n"
@@ -39,7 +39,7 @@ msgstr ""
 msgid "https://flaviowaser.ch/"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:43
+#: admin/class-swfl-admin-settings.php:51
 #: admin/class-swfl-admin.php:167
 #: admin/partials/swfl-admin-display.php:44
 #: admin/partials/swfl-admin-display.php:57
@@ -48,44 +48,44 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:139
+#: admin/class-swfl-admin-settings.php:147
 #: admin/partials/swfl-admin-display.php:34
 msgid "API source"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:143
+#: admin/class-swfl-admin-settings.php:151
 msgid "Free API (wc.swissunihockey.ch)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:144
+#: admin/class-swfl-admin-settings.php:152
 msgid "Partner API (API key and secret required)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:147
+#: admin/class-swfl-admin-settings.php:155
 msgid "The free API needs no credentials but does not provide leagues, groups, topscorers, player profiles, national players and game events. Those shortcodes need the Partner API; the API key and secret fields appear once you select it."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:152
+#: admin/class-swfl-admin-settings.php:160
 msgid "Partner API: API key"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:156
+#: admin/class-swfl-admin-settings.php:164
 msgid "The API key issued to you by Swiss Unihockey for the Partner API. Used together with the API secret to request a short-lived access token."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:161
+#: admin/class-swfl-admin-settings.php:169
 msgid "Partner API: API secret"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:165
-msgid "The API secret that belongs to the API key above. Both are required; it is stored in the database and never shown on the website."
+#: admin/class-swfl-admin-settings.php:174
+msgid "The API secret that belongs to the API key above. Both are required. It is stored in the database and never shown again, not even here: leave the field empty to keep the stored secret."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:170
+#: admin/class-swfl-admin-settings.php:183
 msgid "Club number"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:178
+#: admin/class-swfl-admin-settings.php:191
 #: includes/class-swfl-display.php:350
 #: includes/class-swfl-display.php:361
 #: includes/class-swfl-display.php:396
@@ -93,230 +93,238 @@ msgstr ""
 msgid "Club name"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:189
+#: admin/class-swfl-admin-settings.php:202
 msgid "Current season (start year, e.g. 2025)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:208
+#: admin/class-swfl-admin-settings.php:221
 msgid "Show icons"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:213
+#: admin/class-swfl-admin-settings.php:226
 msgid "Theme"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:217
+#: admin/class-swfl-admin-settings.php:230
 msgid "Auto (follow system)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:218
+#: admin/class-swfl-admin-settings.php:231
 msgid "Light"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:219
+#: admin/class-swfl-admin-settings.php:232
 msgid "Dark"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:222
+#: admin/class-swfl-admin-settings.php:235
 msgid "Controls the colour scheme of shortcodes and admin pages. Auto follows the visitor's system setting."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:227
+#: admin/class-swfl-admin-settings.php:240
 msgid "Seed colour"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:234
+#: admin/class-swfl-admin-settings.php:247
 msgid "Optional brand colour (hex, e.g. #0066cc). The plugin derives its colour palette from it. Leave empty to use the default colours."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:251
+#: admin/class-swfl-admin-settings.php:264
 msgid "Table style"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:255
+#: admin/class-swfl-admin-settings.php:268
 msgid "Flat"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:256
+#: admin/class-swfl-admin-settings.php:269
 msgid "Classic (boxed, rounded)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:259
+#: admin/class-swfl-admin-settings.php:272
 msgid "Flat tables have no border or shadow, thin row dividers and an accent line under the header."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:267
+#: admin/class-swfl-admin-settings.php:280
 msgid "Table accent colour"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:268
+#: admin/class-swfl-admin-settings.php:281
 msgid "Line under the table header. Empty uses the seed or primary colour."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:271
+#: admin/class-swfl-admin-settings.php:284
 msgid "Table header text colour"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:272
+#: admin/class-swfl-admin-settings.php:285
 msgid "Empty uses the normal text colour."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:275
+#: admin/class-swfl-admin-settings.php:288
 msgid "Table row divider colour"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:276
+#: admin/class-swfl-admin-settings.php:289
 msgid "Thin line between rows. Empty uses the default outline colour."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:279
+#: admin/class-swfl-admin-settings.php:292
 msgid "Table row highlight colour"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:280
+#: admin/class-swfl-admin-settings.php:293
 msgid "Background of the hovered row. Empty is derived from the accent colour."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:299
+#: admin/class-swfl-admin-settings.php:312
 msgid "Striped table rows"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:316
+#: admin/class-swfl-admin-settings.php:329
 msgid "API request timeout (seconds)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:325
+#: admin/class-swfl-admin-settings.php:338
 msgid "Maximum wait time for the Swiss Unihockey API in seconds (1-30, default 3). Can be overridden with the swfl_request_timeout filter."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:335
+#: admin/class-swfl-admin-settings.php:348
 msgid "REST requests per minute and visitor"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:344
+#: admin/class-swfl-admin-settings.php:357
 msgid "Maximum requests per minute that one visitor may send to the public REST routes of the plugin (0-1000, default 60, 0 turns the limit off). Visitors are told apart by IP address, IPv6 addresses by their /64 prefix. Behind a reverse proxy or CDN that does not pass the real address on to the web server, enter the proxy under \"Trusted proxies\" or raise the value. Can be overridden with the swfl_rest_rate_limit filter."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:354
+#: admin/class-swfl-admin-settings.php:367
 msgid "Upstream requests per minute"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:363
+#: admin/class-swfl-admin-settings.php:376
 msgid "Site-wide limit for the uncached requests to the Swiss Unihockey API that the public REST routes may cause per clock minute (0-10000, default 120, 0 turns the limit off); every page of a long list counts. When it is used up, the routes answer from an expired cached copy if there is one, otherwise with 503 and Retry-After. Shortcode page views, the admin area, administrators and the cache warm-up are not limited. Parallel requests never exceed the limit; under heavy load a few may be refused just before it is reached. Can be overridden with the swfl_upstream_budget filter."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:373
+#: admin/class-swfl-admin-settings.php:386
 msgid "Upstream requests per minute and visitor"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:382
+#: admin/class-swfl-admin-settings.php:395
 msgid "Share of the site-wide limit above that one visitor (IP address, IPv6 /64 prefix) may use per minute (0-10000, default 20, 0 turns the share off). One or two addresses can then no longer use the limit up for all visitors. A visitor beyond the share gets an expired cached copy or 429 with Retry-After, and appears under \"Blocked visitors\". Can be overridden with the swfl_upstream_visitor_budget filter."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:394
+#: admin/class-swfl-admin-settings.php:407
 msgid "Trusted proxies"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:402
+#: admin/class-swfl-admin-settings.php:415
 msgid "Only if the site sits behind a reverse proxy or CDN that does not pass the real visitor address on to the web server: one IP address or range per line (CIDR notation, IPv4 from /8 and IPv6 from /16). For requests from these addresses the plugin reads the visitor from the X-Forwarded-For header for the REST rate limit; for all other requests the header is ignored. Leave empty to ignore forwarded headers. Better: restore the real address in the web server (mod_remoteip, real_ip_header). Can be extended with the swfl_trusted_proxies filter."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:421
+#: admin/class-swfl-admin-settings.php:434
 msgid "Cache lifetime: games (seconds)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:422
+#: admin/class-swfl-admin-settings.php:435
 msgid "Cache lifetime: rankings (seconds)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:423
+#: admin/class-swfl-admin-settings.php:436
 msgid "Cache lifetime: game events (seconds)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:424
+#: admin/class-swfl-admin-settings.php:437
 msgid "Cache lifetime: topscorers (seconds)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:425
+#: admin/class-swfl-admin-settings.php:438
 msgid "Cache lifetime: leagues (seconds)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:426
+#: admin/class-swfl-admin-settings.php:439
 msgid "Cache lifetime: seasons (seconds)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:427
+#: admin/class-swfl-admin-settings.php:440
 msgid "Cache lifetime: clubs and club statistics (seconds)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:428
+#: admin/class-swfl-admin-settings.php:441
 msgid "Cache lifetime: cups (seconds)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:429
+#: admin/class-swfl-admin-settings.php:442
 msgid "Cache lifetime: groups (seconds)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:430
+#: admin/class-swfl-admin-settings.php:443
 msgid "Cache lifetime: teams (seconds)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:431
+#: admin/class-swfl-admin-settings.php:444
 msgid "Cache lifetime: player profiles (seconds)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:432
+#: admin/class-swfl-admin-settings.php:445
 msgid "Cache lifetime: national players (seconds)"
 msgstr ""
 
 #. translators: %d: default cache lifetime in seconds.
-#: admin/class-swfl-admin-settings.php:450
+#: admin/class-swfl-admin-settings.php:463
 #, php-format
 msgid "How long API responses are cached (30-86400 seconds, default %d). Use a low value such as 120 for near-live updates during a match."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:477
+#: admin/class-swfl-admin-settings.php:490
 msgid "Cache warm-up interval (minutes)"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:486
+#: admin/class-swfl-admin-settings.php:499
 msgid "A background job (WP-Cron) refreshes the games, rankings and topscorers of your club in this interval, so visitors never wait for the API (0-1440 minutes, default 30, 0 turns the warm-up off). It needs the club number and a site that triggers WP-Cron regularly."
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:496
+#: admin/class-swfl-admin-settings.php:509
 msgid "Warm up after clearing the cache"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:502
+#: admin/class-swfl-admin-settings.php:515
 msgid "Refill the cache in the background right after you clear it manually, instead of waiting for the next scheduled run."
 msgstr ""
 
 #. translators: %s: list of entries that are neither an IP address nor a CIDR range.
-#: admin/class-swfl-admin-settings.php:605
+#: admin/class-swfl-admin-settings.php:618
 #, php-format
 msgid "Ignored invalid trusted proxy entries: %s"
 msgstr ""
 
 #. translators: %d: number of trusted proxy entries that are used.
-#: admin/class-swfl-admin-settings.php:614
+#: admin/class-swfl-admin-settings.php:627
 #, php-format
 msgid "Only the first %d trusted proxy entries are used."
 msgstr ""
 
 #. translators: %s: club name returned by the Swiss Unihockey API.
-#: admin/class-swfl-admin-settings.php:796
+#: admin/class-swfl-admin-settings.php:820
 #, php-format
 msgid "Club name automatically set to: %s"
 msgstr ""
 
 #. translators: %s: club ID that was entered in the settings.
-#: admin/class-swfl-admin-settings.php:807
+#: admin/class-swfl-admin-settings.php:831
 #, php-format
 msgid "Could not find club name for club ID: %s"
 msgstr ""
 
-#: admin/class-swfl-admin-settings.php:821
+#: admin/class-swfl-admin-settings.php:845
 msgid "The plugin needs the following information to work:"
+msgstr ""
+
+#: admin/class-swfl-admin-settings.php:935
+msgid "Stored – leave empty to keep it"
+msgstr ""
+
+#: admin/class-swfl-admin-settings.php:1000
+msgid "Remove the stored secret"
 msgstr ""
 
 #: admin/class-swfl-admin.php:96
@@ -1452,7 +1460,7 @@ msgstr ""
 
 #. translators: 1: first game number, 2: last game number, 3: total number of games.
 #: includes/class-swfl-widgets.php:785
-#: public/class-swfl-public-assets.php:136
+#: public/class-swfl-public-assets.php:145
 #, php-format
 msgid "%1$d–%2$d of %3$d"
 msgstr ""
@@ -1506,6 +1514,6 @@ msgstr ""
 msgid "die Mobiliar topscorers"
 msgstr ""
 
-#: public/class-swfl-public-assets.php:134
+#: public/class-swfl-public-assets.php:143
 msgid "The data could not be loaded just now. Please try again in a moment."
 msgstr ""

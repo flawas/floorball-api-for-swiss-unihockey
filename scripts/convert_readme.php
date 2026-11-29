@@ -10,6 +10,11 @@
  * Usage: php scripts/convert_readme.php
  */
 
+// Dev-only script: on a git install (no release ZIP) it is reachable over HTTP. Run it from the command line only.
+if ( 'cli' !== PHP_SAPI ) {
+	exit;
+}
+
 $readme_md  = __DIR__ . '/../README.md';
 $readme_txt = __DIR__ . '/../readme.txt';
 
