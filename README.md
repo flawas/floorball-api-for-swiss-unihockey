@@ -23,7 +23,7 @@
 **Requires at least:** 5.0  
 **Tested up to:** 7.2  
 **Requires PHP:** 8.2  
-**Stable tag:** 2.2.0  
+**Stable tag:** 2.2.1  
 **License:** GPLv2 or later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -260,6 +260,12 @@ Version 2.0.0 contains breaking changes (API source, calendar feed, shortcode at
 4. Check custom CSS, or set *Table style* to `classic`.
 
 ## 📜 Changelog
+### 2.2.1 (2026-11-29)
+* Change: Tested up to WordPress 7.2; CI also lints and tests on PHP 8.6
+* Change: The frontend no longer loads jQuery. The empty `swfl-public.js` is gone and the widget script is plain JavaScript, loaded deferred in the footer. Code that relied on the plugin loading jQuery on the frontend must enqueue jQuery itself
+* Fix: Shortcodes outside the post content (archives, block theme templates, page builders) now load their styles and scripts themselves, so their tables are no longer unstyled
+* Change: The admin script loads in the footer; `:first`/`:last` selectors and `$(document).ready` were replaced ahead of jQuery 4
+* Change: French and Italian translations proofread (French typography, clearer wording of the colour, limit and API secret settings)
 ### 2.2.0 (2026-10-22)
 * Security: The plugin needs PHP 8.2.35, 8.3.36, 8.4.27, 8.5.12 or newer (also newer branches), the releases that fix the critical remote code execution vulnerabilities CVE-2026-109618 and CVE-2026-109619 (`Requires PHP` is now 8.2). On an older release, and on PHP 8.1 and older, the plugin loads nothing, shows administrators the version they need and refuses to be activated. `define( 'SWFL_ALLOW_OTHER_PHP', true );` in `wp-config.php` runs it anyway, e.g. on distribution builds with backported fixes
 * Security: Failed API requests are cached briefly, so repeating a request with an unknown ID no longer reaches the Swiss Unihockey API every time. Permanent failures (such as 404 for an unknown ID) are remembered for 5 minutes, transient ones (timeouts, 5xx, 429) for at most 60 seconds, never longer than the cache lifetime of the endpoint (filter `swfl_error_cache_ttl`, 0 turns it off). Answers without any rows are cached just as briefly. Missing or rejected Partner API credentials are never cached, a forced refresh (cache warm-up) never writes a failure, and a failure never replaces cached data (Issue #112)
