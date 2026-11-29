@@ -44,32 +44,31 @@ class SWFL_Admin_Settings {
 		 * Second, add_settings_field
 		 * Third, register_setting
 		 */
-		add_settings_section(
-			// ID used to identify this section and with which to register options.
-			'swfl_general_section',
-			// Title to be displayed on the administration page.
-			__( 'Settings', 'swiss-floorball-api' ),
-			// Callback used to render the description of the section.
-			array( $this, 'settings_page_display_general_account' ),
-			// Page on which to add this section of options.
-			'swfl_general_settings'
+		// One section per topic, so the long settings page reads as a few short groups with their own heading.
+		$sections = array(
+			'swfl_connection_section' => array( __( 'Connection', 'swiss-floorball-api' ), $this->get_connection_fields() ),
+			'swfl_appearance_section' => array( __( 'Appearance', 'swiss-floorball-api' ), $this->get_appearance_fields() ),
+			'swfl_table_section'      => array( __( 'Tables', 'swiss-floorball-api' ), $this->get_table_fields() ),
+			'swfl_request_section'    => array( __( 'Requests and limits', 'swiss-floorball-api' ), $this->get_request_fields() ),
+			'swfl_cache_section'      => array( __( 'Cache', 'swiss-floorball-api' ), array_merge( $this->get_cache_fields(), $this->get_warmup_fields() ) ),
 		);
 
-		$fields = array_merge(
-			$this->get_connection_fields(),
-			$this->get_appearance_fields(),
-			$this->get_table_fields(),
-			$this->get_request_fields(),
-			$this->get_cache_fields(),
-			$this->get_warmup_fields()
-		);
+		$fields = array();
+		foreach ( $sections as $section_id => $section ) {
+			add_settings_section( $section_id, $section[0], '__return_null', 'swfl_general_settings' );
+			foreach ( $section[1] as $field ) {
+				$field['section'] = $section_id;
+				$fields[]         = $field;
+			}
+		}
+
 		foreach ( $fields as $field ) {
 			add_settings_field(
 				$field['args']['id'],
 				$field['label'],
 				array( $this, 'settings_page_render_settings_field' ),
 				'swfl_general_settings',
-				'swfl_general_section',
+				$field['section'],
 				$field['args']
 			);
 

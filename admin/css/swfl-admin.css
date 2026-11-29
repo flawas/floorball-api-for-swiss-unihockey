@@ -3,24 +3,9 @@
  * Inspired by modern sports websites like Swiss Unihockey
  */
 
-/* Color Scheme - Swiss Unihockey Branding */
-:root {
-    --sfa-primary: #0066cc;
-    --sfa-primary-dark: #004c99;
-    --sfa-primary-light: #3385d6;
-    --sfa-secondary: #ff6600;
-    --sfa-secondary-dark: #cc5200;
-    --sfa-light-bg: #f8f9fa;
-    --sfa-border: #e0e0e0;
-    --sfa-text: #2c3e50;
-    --sfa-text-light: #7f8c8d;
-    --sfa-success: #27ae60;
-    --sfa-warning: #f39c12;
-    --sfa-danger: #e74c3c;
-}
-
 /* Design tokens (--sfa-sys-*). Defined in the plugin scope only; :root and dark mode stay untouched.
-   Tokens with a legacy counterpart reference the --sfa-* variable so :root overrides keep working. */
+   Tokens with a legacy counterpart reference the --sfa-* variable, so an override of --sfa-primary and the like
+   still applies. The plugin itself no longer defines those variables. */
 .sfa-admin-wrap {
     /* Color */
     --sfa-sys-color-primary: var(--sfa-primary, #0066cc);
@@ -37,14 +22,14 @@
     --sfa-sys-color-on-tertiary-container: #261a00;
     --sfa-sys-color-error: var(--sfa-danger, #e74c3c);
     --sfa-sys-color-on-error: #ffffff;
-    --sfa-sys-color-surface: var(--sfa-light-bg, #f8f9fa);
-    --sfa-sys-color-on-surface: var(--sfa-text, #2c3e50);
-    --sfa-sys-color-on-surface-variant: var(--sfa-text-light, #7f8c8d);
-    --sfa-sys-color-surface-container: #eef1f4;
-    --sfa-sys-color-outline: var(--sfa-border, #e0e0e0);
+    --sfa-sys-color-surface: var(--sfa-light-bg, #ffffff);
+    --sfa-sys-color-on-surface: var(--sfa-text, #1d2630);
+    --sfa-sys-color-on-surface-variant: var(--sfa-text-light, #5a6673);
+    --sfa-sys-color-surface-container: #f2f5f7;
+    --sfa-sys-color-outline: var(--sfa-border, #d5dbe1);
 
-    /* Typography */
-    --sfa-sys-font-family: 'SFA Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    /* Typography: the admin font of WordPress; the scoreboard figures for scores, ranks and points. */
+    --sfa-sys-font-family-figures: 'SFA Scoreboard', system-ui, sans-serif;
     --sfa-sys-font-weight-regular: 400;
     --sfa-sys-font-weight-medium: 500;
     --sfa-sys-font-weight-bold: 700;
@@ -72,28 +57,18 @@
     --sfa-sys-elevation-3: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 8px 3px rgba(0, 0, 0, 0.15);
     --sfa-sys-elevation-4: 0 2px 3px rgba(0, 0, 0, 0.3), 0 6px 10px 4px rgba(0, 0, 0, 0.15);
     --sfa-sys-elevation-5: 0 4px 4px rgba(0, 0, 0, 0.3), 0 8px 12px 6px rgba(0, 0, 0, 0.15);
-    font-family: 'SFA Roboto', Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     max-width: 1400px;
     margin: 20px 0;
 }
 
-/* Self-hosted Roboto (variable font, Latin + Latin Extended) — no request to Google at runtime */
+/* Scoreboard figures: Barlow Condensed 600, reduced to digits and the signs of scores and table figures. */
 @font-face {
-    font-family: 'SFA Roboto';
+    font-family: 'SFA Scoreboard';
     font-style: normal;
-    font-weight: 100 900;
+    font-weight: 600;
     font-display: swap;
-    src: url('../../fonts/roboto-v51-latin-ext.woff2') format('woff2-variations'), url('../../fonts/roboto-v51-latin-ext.woff2') format('woff2');
-    unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-    font-family: 'SFA Roboto';
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: swap;
-    src: url('../../fonts/roboto-v51-latin.woff2') format('woff2-variations'), url('../../fonts/roboto-v51-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    src: url('../../fonts/barlow-condensed-600-digits.woff2') format('woff2');
+    unicode-range: U+0020, U+0028-0029, U+002B-002E, U+0030-003A, U+2013, U+2212;
 }
 
 /* Inline SVG icons (Material Symbols) */
@@ -109,7 +84,7 @@
 .sfa-admin-wrap .error,
 .sfa-admin-wrap .settings-error {
     background: white !important;
-    border-left: 4px solid var(--sfa-primary) !important;
+    border-left: 4px solid var(--sfa-sys-color-primary) !important;
     box-shadow: 0 1px 1px rgba(0, 0, 0, .04) !important;
     margin: 15px 0 !important;
     padding: 12px !important;
@@ -127,20 +102,20 @@
 
 .sfa-admin-wrap .notice.notice-success,
 .sfa-admin-wrap .updated {
-    border-left-color: var(--sfa-success) !important;
+    border-left-color: var(--sfa-success, #1e7f4f) !important;
 }
 
 .sfa-admin-wrap .notice.notice-error,
 .sfa-admin-wrap .error {
-    border-left-color: var(--sfa-danger) !important;
+    border-left-color: var(--sfa-sys-color-error) !important;
 }
 
 .sfa-admin-wrap .notice.notice-warning {
-    border-left-color: var(--sfa-warning) !important;
+    border-left-color: var(--sfa-warning, #b26b00) !important;
 }
 
 .sfa-admin-wrap .notice.notice-info {
-    border-left-color: var(--sfa-primary) !important;
+    border-left-color: var(--sfa-sys-color-primary) !important;
 }
 
 .sfa-admin-wrap .notice-dismiss {
@@ -149,14 +124,14 @@
 
 .sfa-admin-wrap .notice-dismiss:hover,
 .sfa-admin-wrap .notice-dismiss:focus {
-    color: var(--sfa-danger) !important;
+    color: var(--sfa-sys-color-error) !important;
 }
 
 /* Section title used in display templates */
 .sfa-section-title {
     margin: 0 0 20px 0;
     font-size: 20px;
-    color: var(--sfa-primary);
+    color: var(--sfa-sys-color-primary);
 }
 
 /* Inline team logo in calendar/game rows */
@@ -169,7 +144,7 @@
 /* Calendar subscribe link */
 .sfa-calendar-subscribe {
     text-decoration: underline;
-    color: var(--sfa-text-light);
+    color: var(--sfa-sys-color-on-surface-variant);
 }
 
 /* Flat table container (no shadow/border) */
@@ -194,13 +169,13 @@
 /* Region title inside match details */
 .sfa-region-title {
     margin-top: 20px;
-    color: var(--sfa-primary);
+    color: var(--sfa-sys-color-primary);
 }
 
 /* Quick-access nav description */
 .sfa-nav-description {
     margin: 0 0 15px 0;
-    color: var(--sfa-text-light);
+    color: var(--sfa-sys-color-on-surface-variant);
 }
 
 /* Quick-access nav item paragraph */
@@ -221,7 +196,7 @@
 .sfa-divider {
     margin: 40px 0;
     border: 0;
-    border-top: 1px solid var(--sfa-border);
+    border-top: 1px solid var(--sfa-sys-color-outline);
 }
 
 /* Spaced form */
@@ -233,14 +208,14 @@
 .sfa-info-box {
     margin-top: 20px;
     padding: 15px;
-    background-color: var(--sfa-light-bg);
-    border-left: 4px solid var(--sfa-primary);
+    background-color: var(--sfa-sys-color-surface-container);
+    border-left: 4px solid var(--sfa-sys-color-primary);
     border-radius: 4px;
 }
 
 .sfa-info-box__title {
     margin-top: 0;
-    color: var(--sfa-primary);
+    color: var(--sfa-sys-color-primary);
 }
 
 .sfa-info-box__text {
@@ -326,7 +301,7 @@
     left: 0;
     width: 4px;
     height: 100%;
-    background: linear-gradient(180deg, var(--sfa-primary) 0%, var(--sfa-secondary) 100%);
+    background: linear-gradient(180deg, var(--sfa-sys-color-primary) 0%, var(--sfa-sys-color-secondary) 100%);
     opacity: 0;
     transition: opacity 0.3s ease;
 }
@@ -334,7 +309,7 @@
 .sfa-card:hover {
     box-shadow: 0 8px 24px rgba(0, 102, 204, 0.12);
     transform: translateY(-4px);
-    border-color: var(--sfa-primary-light);
+    border-color: var(--sfa-sys-color-primary);
 }
 
 .sfa-card:hover::before {
@@ -345,8 +320,8 @@
     margin: 0 0 20px 0;
     font-size: 19px;
     font-weight: 600;
-    color: var(--sfa-text);
-    border-bottom: 2px solid var(--sfa-light-bg);
+    color: var(--sfa-sys-color-on-surface);
+    border-bottom: 2px solid var(--sfa-sys-color-surface-container);
     padding-bottom: 12px;
     display: flex;
     align-items: center;
@@ -395,7 +370,7 @@
 }
 
 .sfa-settings-table tr {
-    border-bottom: 1px solid var(--sfa-light-bg);
+    border-bottom: 1px solid var(--sfa-sys-color-surface-container);
     transition: background 0.2s ease;
 }
 
@@ -413,13 +388,13 @@
 }
 
 .sfa-settings-table td:first-child {
-    color: var(--sfa-text-light);
+    color: var(--sfa-sys-color-on-surface-variant);
     font-weight: 500;
     width: 45%;
 }
 
 .sfa-settings-table td:last-child {
-    color: var(--sfa-text);
+    color: var(--sfa-sys-color-on-surface);
     font-weight: 600;
 }
 
@@ -443,17 +418,17 @@
     padding: 16px 18px;
     text-align: left;
     font-weight: 600;
-    color: var(--sfa-text);
+    color: var(--sfa-sys-color-on-surface);
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    border-bottom: 2px solid var(--sfa-primary);
+    border-bottom: 2px solid var(--sfa-sys-color-primary);
 }
 
 .sfa-data-table td {
     padding: 16px 18px;
-    border-bottom: 1px solid var(--sfa-light-bg);
-    color: var(--sfa-text);
+    border-bottom: 1px solid var(--sfa-sys-color-surface-container);
+    color: var(--sfa-sys-color-on-surface);
     font-size: 14px;
 }
 
@@ -478,7 +453,7 @@
 /* Table Container with Enhanced Shadow */
 .sfa-table-container {
     background: white;
-    border: 1px solid var(--sfa-border);
+    border: 1px solid var(--sfa-sys-color-outline);
     border-radius: 12px;
     padding: 30px;
     margin-bottom: 30px;
@@ -489,15 +464,15 @@
     margin: 0 0 24px 0;
     font-size: 22px;
     font-weight: 600;
-    color: var(--sfa-primary);
+    color: var(--sfa-sys-color-primary);
     padding-bottom: 12px;
-    border-bottom: 3px solid var(--sfa-light-bg);
+    border-bottom: 3px solid var(--sfa-sys-color-surface-container);
 }
 
 /* Form Styling */
 .sfa-form-section {
     background: white;
-    border: 1px solid var(--sfa-border);
+    border: 1px solid var(--sfa-sys-color-outline);
     border-radius: 12px;
     padding: 30px;
     margin-bottom: 24px;
@@ -508,15 +483,15 @@
     margin: 0 0 24px 0;
     font-size: 22px;
     font-weight: 600;
-    color: var(--sfa-primary);
-    border-bottom: 3px solid var(--sfa-light-bg);
+    color: var(--sfa-sys-color-primary);
+    border-bottom: 3px solid var(--sfa-sys-color-surface-container);
     padding-bottom: 12px;
 }
 
 .sfa-admin-wrap .form-table th {
     padding: 16px 12px 16px 0;
     font-weight: 600;
-    color: var(--sfa-text);
+    color: var(--sfa-sys-color-on-surface);
 }
 
 .sfa-admin-wrap .form-table td {
@@ -597,28 +572,28 @@
 .sfa-badge {
     display: inline-block;
     padding: 6px 14px;
-    background: var(--sfa-light-bg);
+    background: var(--sfa-sys-color-surface-container);
     border-radius: 16px;
     font-size: 12px;
     font-weight: 600;
-    color: var(--sfa-text);
-    border: 1px solid var(--sfa-border);
+    color: var(--sfa-sys-color-on-surface);
+    border: 1px solid var(--sfa-sys-color-outline);
 }
 
 .sfa-badge-primary {
-    background: linear-gradient(135deg, var(--sfa-primary) 0%, var(--sfa-primary-dark) 100%);
+    background: linear-gradient(135deg, var(--sfa-sys-color-primary) 0%, var(--sfa-sys-color-primary) 100%);
     color: white;
     border: none;
 }
 
 .sfa-badge-secondary {
-    background: linear-gradient(135deg, var(--sfa-secondary) 0%, var(--sfa-secondary-dark) 100%);
+    background: linear-gradient(135deg, var(--sfa-sys-color-secondary) 0%, var(--sfa-sys-color-secondary) 100%);
     color: white;
     border: none;
 }
 
 .sfa-badge-success {
-    background: var(--sfa-success);
+    background: var(--sfa-success, #1e7f4f);
     color: white;
     border: none;
 }
@@ -667,7 +642,7 @@
 .sfa-loading {
     text-align: center;
     padding: 50px;
-    color: var(--sfa-text-light);
+    color: var(--sfa-sys-color-on-surface-variant);
 }
 
 .sfa-loading::before {
@@ -675,8 +650,8 @@
     display: inline-block;
     width: 40px;
     height: 40px;
-    border: 4px solid var(--sfa-light-bg);
-    border-top-color: var(--sfa-primary);
+    border: 4px solid var(--sfa-sys-color-surface-container);
+    border-top-color: var(--sfa-sys-color-primary);
     border-radius: 50%;
     animation: sfa-spin 0.8s linear infinite;
 }
@@ -691,10 +666,10 @@
 .sfa-empty-state {
     text-align: center;
     padding: 70px 24px;
-    color: var(--sfa-text-light);
-    background: var(--sfa-light-bg);
+    color: var(--sfa-sys-color-on-surface-variant);
+    background: var(--sfa-sys-color-surface-container);
     border-radius: 12px;
-    border: 2px dashed var(--sfa-border);
+    border: 2px dashed var(--sfa-sys-color-outline);
 }
 
 .sfa-empty-state-icon {
@@ -710,8 +685,8 @@
 
 /* Stat Cards */
 .sfa-stat-card {
-    background: linear-gradient(135deg, white 0%, var(--sfa-light-bg) 100%);
-    border: 1px solid var(--sfa-border);
+    background: linear-gradient(135deg, white 0%, var(--sfa-sys-color-surface-container) 100%);
+    border: 1px solid var(--sfa-sys-color-outline);
     border-radius: 12px;
     padding: 24px;
     text-align: center;
@@ -726,13 +701,13 @@
 .sfa-stat-value {
     font-size: 36px;
     font-weight: 700;
-    color: var(--sfa-primary);
+    color: var(--sfa-sys-color-primary);
     margin: 8px 0;
 }
 
 .sfa-stat-label {
     font-size: 13px;
-    color: var(--sfa-text-light);
+    color: var(--sfa-sys-color-on-surface-variant);
     text-transform: uppercase;
     letter-spacing: 0.5px;
     font-weight: 600;
@@ -751,7 +726,7 @@
     left: 14px;
     transform: translateY(-50%);
     font-size: 18px;
-    color: var(--sfa-text-light);
+    color: var(--sfa-sys-color-on-surface-variant);
     pointer-events: none;
 }
 
@@ -765,7 +740,7 @@
     border-radius: var(--sfa-sys-shape-corner-xl);
     transition: all 0.3s ease;
     background: white;
-    color: var(--sfa-text);
+    color: var(--sfa-sys-color-on-surface);
 }
 
 .sfa-search-input:focus {
@@ -775,7 +750,7 @@
 }
 
 .sfa-search-input::placeholder {
-    color: var(--sfa-text-light);
+    color: var(--sfa-sys-color-on-surface-variant);
     opacity: 0.7;
 }
 
@@ -1059,9 +1034,9 @@
 
 .sfa-admin-wrap[data-sfa-theme] .sfa-data-table th {
     padding: 12px 16px;
-    color: var(--sfa-table-header-color, var(--sfa-sys-color-on-surface));
-    font-size: var(--sfa-sys-font-size-body);
-    font-weight: var(--sfa-sys-font-weight-bold);
+    color: var(--sfa-table-header-color, var(--sfa-sys-color-on-surface-variant));
+    font-size: 0.8125rem;
+    font-weight: 600;
     text-transform: none;
     letter-spacing: 0;
     border-bottom: 2px solid var(--sfa-table-accent, var(--sfa-sys-color-primary));
@@ -1332,7 +1307,7 @@
     vertical-align: middle;
 }
 
-/* Dashboard: stat tiles and navigation tiles. */
+/* Dashboard: the current configuration as one row of facts, then the plugin pages as a plain link list. */
 .sfa-admin-wrap .sfa-callout {
     display: flex;
     flex-wrap: wrap;
@@ -1351,95 +1326,114 @@
 
 .sfa-admin-wrap .sfa-stat-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 16px;
-    margin-bottom: 32px;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    margin: 0 0 32px;
+    border-top: 1px solid var(--sfa-sys-color-outline);
+    border-bottom: 1px solid var(--sfa-sys-color-outline);
 }
 
 .sfa-admin-wrap .sfa-stat-tile {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
     min-width: 0;
-    padding: 16px;
-    border-radius: var(--sfa-sys-shape-corner-md);
-    background: var(--sfa-sys-color-surface-container);
+    padding: 14px 16px;
+    border-left: 1px solid var(--sfa-sys-color-outline);
+}
+
+.sfa-admin-wrap .sfa-stat-tile:first-child {
+    padding-left: 0;
+    border-left: 0;
 }
 
 .sfa-admin-wrap .sfa-stat-tile__label {
     font-size: var(--sfa-sys-font-size-label);
-    font-weight: var(--sfa-sys-font-weight-medium);
     color: var(--sfa-sys-color-on-surface-variant);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
 }
 
 .sfa-admin-wrap .sfa-stat-tile__value {
-    font-size: var(--sfa-sys-font-size-headline);
-    font-weight: var(--sfa-sys-font-weight-medium);
+    font-size: 1.125rem;
+    font-weight: 600;
     line-height: var(--sfa-sys-line-height-tight);
     color: var(--sfa-sys-color-on-surface);
     overflow-wrap: anywhere;
 }
 
-.sfa-admin-wrap .sfa-tile-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 16px;
+/* Season and club ID are figures: the same scoreboard face as the scores. */
+.sfa-admin-wrap .sfa-stat-tile__value--figure {
+    font-family: var(--sfa-sys-font-family-figures);
+    font-size: 1.75rem;
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1;
 }
 
-.sfa-admin-wrap .sfa-tile {
+.sfa-admin-wrap .sfa-nav-list {
     display: grid;
-    grid-template-columns: 48px 1fr;
-    grid-template-areas: "icon title" "icon text";
-    column-gap: 16px;
-    align-items: center;
-    padding: 16px;
-    border: 1px solid var(--sfa-sys-color-outline);
-    border-radius: var(--sfa-sys-shape-corner-md);
-    color: var(--sfa-sys-color-on-surface);
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    column-gap: 32px;
+    max-width: 960px;
+}
+
+.sfa-admin-wrap .sfa-nav-list__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--sfa-sys-color-outline);
     text-decoration: none;
-    transition: background-color 150ms ease;
 }
 
-.sfa-admin-wrap .sfa-tile:hover,
-.sfa-admin-wrap .sfa-tile:focus-visible {
-    background: var(--sfa-sys-color-surface-container);
-    color: var(--sfa-sys-color-on-surface);
+.sfa-admin-wrap .sfa-nav-list__title {
+    color: var(--sfa-sys-color-primary);
+    font-size: var(--sfa-sys-font-size-title);
+    font-weight: 600;
 }
 
-.sfa-admin-wrap .sfa-tile:focus-visible {
+.sfa-admin-wrap .sfa-nav-list__text {
+    color: var(--sfa-sys-color-on-surface-variant);
+    font-size: var(--sfa-sys-font-size-body);
+}
+
+.sfa-admin-wrap .sfa-nav-list__item:hover .sfa-nav-list__title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.sfa-admin-wrap .sfa-nav-list__item:focus-visible {
     outline: 2px solid var(--sfa-sys-color-primary);
     outline-offset: 2px;
 }
 
-.sfa-admin-wrap .sfa-tile__icon {
-    grid-area: icon;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: var(--sfa-sys-shape-corner-full);
-    background: var(--sfa-sys-color-primary-container);
-    color: var(--sfa-sys-color-on-primary-container);
+@media screen and (max-width: 782px) {
+
+    .sfa-admin-wrap .sfa-stat-tile {
+        padding-left: 0;
+        border-left: 0;
+    }
 }
 
-.sfa-admin-wrap .sfa-tile__icon .sfa-icon {
-    width: 24px;
-    height: 24px;
+/* Settings: one heading per group, with space and a line above, so the long form reads as a few short groups. */
+.sfa-admin-wrap[data-sfa-theme] .sfa-settings-sections h2 {
+    margin: 32px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--sfa-sys-color-outline);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--sfa-sys-color-on-surface);
 }
 
-.sfa-admin-wrap .sfa-tile__title {
-    grid-area: title;
-    font-size: var(--sfa-sys-font-size-title);
-    font-weight: var(--sfa-sys-font-weight-medium);
+.sfa-admin-wrap[data-sfa-theme] .sfa-settings-sections h2:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
 }
 
-.sfa-admin-wrap .sfa-tile__text {
-    grid-area: text;
-    font-size: var(--sfa-sys-font-size-body);
-    color: var(--sfa-sys-color-on-surface-variant);
+.sfa-admin-wrap .sfa-settings-sections .form-table {
+    margin-top: 4px;
+}
+
+.sfa-admin-wrap .sfa-settings-sections .form-table .description {
+    max-width: 72ch;
 }
 
 /* The WordPress colour picker brings its own swatch button (.wp-color-result); keep it out of the pill style
@@ -1469,4 +1463,95 @@
 
 .sfa-admin-wrap .sfa-autosave-status--error {
     color: #b32d2e;
+}
+
+/* Column roles (SWFL_Table_Data::get_column_roles()), as on the website: scores, ranks and points in the
+   scoreboard figures, the other figures right-aligned in tabular digits, links in the text colour. */
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table td {
+    vertical-align: middle;
+}
+
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table td a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table td a:hover {
+    color: var(--sfa-sys-color-primary);
+    text-decoration: underline;
+}
+
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table .sfa-col-date,
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table .sfa-col-num,
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table .sfa-col-rank,
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table .sfa-col-points {
+    font-variant-numeric: tabular-nums lining-nums;
+}
+
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table .sfa-col-num,
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table .sfa-col-rank,
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table .sfa-col-points {
+    text-align: right;
+}
+
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table td.sfa-col-date {
+    font-weight: 600;
+}
+
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table td.sfa-col-place,
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table td.sfa-col-vs {
+    color: var(--sfa-sys-color-on-surface-variant);
+}
+
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table td.sfa-col-rank,
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table td.sfa-col-points {
+    font-family: var(--sfa-sys-font-family-figures);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table td.sfa-col-rank {
+    color: var(--sfa-sys-color-on-surface-variant);
+}
+
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table td.sfa-col-score {
+    white-space: nowrap;
+}
+
+.sfa-admin-wrap[data-sfa-theme] .sfa-data-table td.sfa-col-score a {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.sfa-admin-wrap .sfa-score {
+    display: block;
+    color: var(--sfa-sys-color-primary);
+    font-family: var(--sfa-sys-font-family-figures);
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1;
+}
+
+.sfa-admin-wrap .sfa-score__detail {
+    display: block;
+    margin-top: 2px;
+    color: var(--sfa-sys-color-on-surface-variant);
+    font-size: var(--sfa-sys-font-size-label);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Visually hidden text (table captions), as in the frontend stylesheet. */
+.sfa-admin-wrap .sfa-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }

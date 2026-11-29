@@ -481,4 +481,64 @@ class SWFL_Table_Data {
 		}
 		return $minor;
 	}
+
+	/**
+	 * Find the role of each column by its header label, for the column-specific styles.
+	 *
+	 * The API only labels its columns (in German), so the role is read from the label: `sfa-col-score` for the
+	 * result, `sfa-col-rank` and `sfa-col-points` for the ranking, `sfa-col-num` for the other figures,
+	 * `sfa-col-date`, `sfa-col-place`, `sfa-col-team`, `sfa-col-home`, `sfa-col-away`, `sfa-col-logo` and
+	 * `sfa-col-vs` (the separator between the teams). Unknown labels get no role.
+	 *
+	 * @since 2.2.1
+	 * @param string[] $labels Column labels by index.
+	 * @return array<int,string> CSS class by column index, only for columns with a known role.
+	 */
+	public static function get_column_roles( $labels ) {
+		$exact   = array(
+			'Resultat'     => 'sfa-col-score',
+			'Rg.'          => 'sfa-col-rank',
+			'Rang'         => 'sfa-col-rank',
+			'P'            => 'sfa-col-points',
+			'Punkte'       => 'sfa-col-points',
+			'Datum / Zeit' => 'sfa-col-date',
+			'Ort'          => 'sfa-col-place',
+			'Team'         => 'sfa-col-team',
+			'Heimteam'     => 'sfa-col-home',
+			'Gastteam'     => 'sfa-col-away',
+			''             => 'sfa-col-logo',
+			'-'            => 'sfa-col-vs',
+			'–'            => 'sfa-col-vs',
+		);
+		$figures = array( 'Sp', 'SoW', 'S', 'U', 'N', 'T', 'TD', 'PQ', 'SnV', 'NnV', 'G', 'A', 'Tore', 'Assists', 'Strafen' );
+
+		$roles = array();
+		foreach ( $labels as $index => $label ) {
+			$label = trim( (string) $label );
+			if ( isset( $exact[ $label ] ) ) {
+				$roles[ $index ] = $exact[ $label ];
+			} elseif ( in_array( $label, $figures, true ) ) {
+				$roles[ $index ] = 'sfa-col-num';
+			}
+		}
+		return $roles;
+	}
+
+	/**
+	 * Split a result such as "6:2 (3:2, 3:0, 0:0)" into the score and the rest (periods, "n.V.", "n.P.").
+	 *
+	 * @since 2.2.1
+	 * @param string $text Result text.
+	 * @return string[]|null Array with `score` and `detail`, null when the text does not start with a score.
+	 */
+	public static function split_score( $text ) {
+		if ( 1 !== preg_match( '/^\s*(\d+\s*:\s*\d+)\s*(.*)$/su', (string) $text, $match ) ) {
+			return null;
+		}
+
+		return array(
+			'score'  => (string) preg_replace( '/\s+/', '', $match[1] ),
+			'detail' => trim( $match[2] ),
+		);
+	}
 }

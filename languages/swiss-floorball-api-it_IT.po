@@ -39,279 +39,276 @@ msgstr "Flavio Waser"
 msgid "https://flaviowaser.ch/"
 msgstr "https://flaviowaser.ch/"
 
-#: admin/class-swfl-admin-settings.php:51
 #: admin/class-swfl-admin.php:167
-#: admin/partials/swfl-admin-display.php:44
-#: admin/partials/swfl-admin-display.php:57
+#: admin/partials/swfl-admin-display.php:45
+#: admin/partials/swfl-admin-display.php:58
 #: admin/partials/swfl-admin-overview-display.php:44
 #: admin/partials/swfl-admin-settings-display.php:25
 msgid "Settings"
 msgstr "Impostazioni"
 
-#: admin/class-swfl-admin-settings.php:147
-#: admin/partials/swfl-admin-display.php:34
+#: admin/class-swfl-admin-settings.php:146
+#: admin/partials/swfl-admin-display.php:35
 msgid "API source"
 msgstr "Fonte dell’API"
 
-#: admin/class-swfl-admin-settings.php:151
+#: admin/class-swfl-admin-settings.php:150
 msgid "Free API (wc.swissunihockey.ch)"
 msgstr "API gratuita (wc.swissunihockey.ch)"
 
-#: admin/class-swfl-admin-settings.php:152
+#: admin/class-swfl-admin-settings.php:151
 msgid "Partner API (API key and secret required)"
 msgstr "API partner (chiave e segreto API richiesti)"
 
-#: admin/class-swfl-admin-settings.php:155
+#: admin/class-swfl-admin-settings.php:154
 msgid "The free API needs no credentials but does not provide leagues, groups, topscorers, player profiles, national players and game events. Those shortcodes need the Partner API; the API key and secret fields appear once you select it."
 msgstr "L’API gratuita non richiede credenziali, ma non fornisce leghe, gruppi, topscorer, profili dei giocatori, giocatori della nazionale ed eventi delle partite. Questi shortcode richiedono l’API partner; i campi per la chiave e il segreto API compaiono non appena la si seleziona."
 
-#: admin/class-swfl-admin-settings.php:160
+#: admin/class-swfl-admin-settings.php:159
 msgid "Partner API: API key"
 msgstr "API partner: chiave API"
 
-#: admin/class-swfl-admin-settings.php:164
+#: admin/class-swfl-admin-settings.php:163
 msgid "The API key issued to you by Swiss Unihockey for the Partner API. Used together with the API secret to request a short-lived access token."
 msgstr "La chiave API che Swiss Unihockey ti ha rilasciato per l’API partner. Insieme al segreto API serve a richiedere un token di accesso di breve durata."
 
-#: admin/class-swfl-admin-settings.php:169
+#: admin/class-swfl-admin-settings.php:168
 msgid "Partner API: API secret"
 msgstr "API partner: segreto API"
 
-#: admin/class-swfl-admin-settings.php:183
+#: admin/class-swfl-admin-settings.php:182
 msgid "Club number"
 msgstr "Numero del club"
 
-#: admin/class-swfl-admin-settings.php:191
-#: includes/class-swfl-display.php:350
-#: includes/class-swfl-display.php:361
-#: includes/class-swfl-display.php:396
-#: includes/class-swfl-display.php:407
+#: admin/class-swfl-admin-settings.php:190
+#: includes/class-swfl-display.php:402
+#: includes/class-swfl-display.php:413
 msgid "Club name"
 msgstr "Nome del club"
 
-#: admin/class-swfl-admin-settings.php:202
+#: admin/class-swfl-admin-settings.php:201
 msgid "Current season (start year, e.g. 2025)"
 msgstr "Stagione attuale (anno di inizio, ad es. 2025)"
 
-#: admin/class-swfl-admin-settings.php:221
+#: admin/class-swfl-admin-settings.php:220
 msgid "Show icons"
 msgstr "Mostra le icone"
 
-#: admin/class-swfl-admin-settings.php:226
+#: admin/class-swfl-admin-settings.php:225
 msgid "Theme"
 msgstr "Tema"
 
-#: admin/class-swfl-admin-settings.php:230
+#: admin/class-swfl-admin-settings.php:229
 msgid "Auto (follow system)"
 msgstr "Automatico (come il sistema)"
 
-#: admin/class-swfl-admin-settings.php:231
+#: admin/class-swfl-admin-settings.php:230
 msgid "Light"
 msgstr "Chiaro"
 
-#: admin/class-swfl-admin-settings.php:232
+#: admin/class-swfl-admin-settings.php:231
 msgid "Dark"
 msgstr "Scuro"
 
-#: admin/class-swfl-admin-settings.php:235
+#: admin/class-swfl-admin-settings.php:234
 msgid "Controls the colour scheme of shortcodes and admin pages. Auto follows the visitor's system setting."
 msgstr "Definisce i colori degli shortcode e delle pagine di amministrazione. «Automatico» segue l’impostazione del sistema del visitatore."
 
-#: admin/class-swfl-admin-settings.php:240
+#: admin/class-swfl-admin-settings.php:239
 msgid "Seed colour"
 msgstr "Colore di base"
 
-#: admin/class-swfl-admin-settings.php:247
+#: admin/class-swfl-admin-settings.php:246
 msgid "Optional brand colour (hex, e.g. #0066cc). The plugin derives its colour palette from it. Leave empty to use the default colours."
 msgstr "Colore del marchio facoltativo (esadecimale, ad es. #0066cc). Il plugin ne ricava la sua tavolozza di colori. Lasciare vuoto per i colori predefiniti."
 
-#: admin/class-swfl-admin-settings.php:264
+#: admin/class-swfl-admin-settings.php:263
 msgid "Table style"
 msgstr "Stile delle tabelle"
 
-#: admin/class-swfl-admin-settings.php:268
+#: admin/class-swfl-admin-settings.php:267
 msgid "Flat"
 msgstr "Piatto"
 
-#: admin/class-swfl-admin-settings.php:269
+#: admin/class-swfl-admin-settings.php:268
 msgid "Classic (boxed, rounded)"
 msgstr "Classico (con bordo, arrotondato)"
 
-#: admin/class-swfl-admin-settings.php:272
+#: admin/class-swfl-admin-settings.php:271
 msgid "Flat tables have no border or shadow, thin row dividers and an accent line under the header."
 msgstr "Le tabelle piatte non hanno né bordo né ombra, hanno sottili linee di separazione e una linea d’accento sotto l’intestazione."
 
-#: admin/class-swfl-admin-settings.php:280
+#: admin/class-swfl-admin-settings.php:279
 msgid "Table accent colour"
 msgstr "Colore d’accento delle tabelle"
 
-#: admin/class-swfl-admin-settings.php:281
+#: admin/class-swfl-admin-settings.php:280
 msgid "Line under the table header. Empty uses the seed or primary colour."
 msgstr "Linea sotto l’intestazione della tabella. Se il campo è vuoto, si usa il colore di base o il colore principale."
 
-#: admin/class-swfl-admin-settings.php:284
+#: admin/class-swfl-admin-settings.php:283
 msgid "Table header text colour"
 msgstr "Colore del testo dell’intestazione"
 
-#: admin/class-swfl-admin-settings.php:285
+#: admin/class-swfl-admin-settings.php:284
 msgid "Empty uses the normal text colour."
 msgstr "Se il campo è vuoto, si usa il colore normale del testo."
 
-#: admin/class-swfl-admin-settings.php:288
+#: admin/class-swfl-admin-settings.php:287
 msgid "Table row divider colour"
 msgstr "Colore dei separatori di riga"
 
-#: admin/class-swfl-admin-settings.php:289
+#: admin/class-swfl-admin-settings.php:288
 msgid "Thin line between rows. Empty uses the default outline colour."
 msgstr "Linea sottile tra le righe. Se il campo è vuoto, si usa il colore di contorno predefinito."
 
-#: admin/class-swfl-admin-settings.php:292
+#: admin/class-swfl-admin-settings.php:291
 msgid "Table row highlight colour"
 msgstr "Colore di evidenziazione delle righe"
 
-#: admin/class-swfl-admin-settings.php:293
+#: admin/class-swfl-admin-settings.php:292
 msgid "Background of the hovered row. Empty is derived from the accent colour."
 msgstr "Sfondo della riga sotto il puntatore. Se il campo è vuoto, viene ricavato dal colore d’accento."
 
-#: admin/class-swfl-admin-settings.php:312
+#: admin/class-swfl-admin-settings.php:311
 msgid "Striped table rows"
 msgstr "Righe della tabella alternate"
 
-#: admin/class-swfl-admin-settings.php:329
+#: admin/class-swfl-admin-settings.php:328
 msgid "API request timeout (seconds)"
 msgstr "Timeout delle richieste API (secondi)"
 
-#: admin/class-swfl-admin-settings.php:338
+#: admin/class-swfl-admin-settings.php:337
 msgid "Maximum wait time for the Swiss Unihockey API in seconds (1-30, default 3). Can be overridden with the swfl_request_timeout filter."
 msgstr "Tempo massimo di attesa per l’API Swiss Unihockey in secondi (da 1 a 30, predefinito 3). Può essere sovrascritto con il filtro swfl_request_timeout."
 
-#: admin/class-swfl-admin-settings.php:348
+#: admin/class-swfl-admin-settings.php:347
 msgid "REST requests per minute and visitor"
 msgstr "Richieste REST al minuto per visitatore"
 
-#: admin/class-swfl-admin-settings.php:357
+#: admin/class-swfl-admin-settings.php:356
 msgid "Maximum requests per minute that one visitor may send to the public REST routes of the plugin (0-1000, default 60, 0 turns the limit off). Visitors are told apart by IP address, IPv6 addresses by their /64 prefix. Behind a reverse proxy or CDN that does not pass the real address on to the web server, enter the proxy under \"Trusted proxies\" or raise the value. Can be overridden with the swfl_rest_rate_limit filter."
 msgstr "Numero massimo di richieste al minuto che un visitatore può inviare alle route REST pubbliche del plugin (da 0 a 1000, predefinito 60, 0 disattiva il limite). I visitatori sono distinti per indirizzo IP, gli indirizzi IPv6 per il loro prefisso /64. Dietro un reverse proxy o una CDN che non trasmette l’indirizzo reale al server web, inserire il proxy in «Proxy affidabili» o aumentare il valore. Può essere sovrascritto con il filtro swfl_rest_rate_limit."
 
-#: admin/class-swfl-admin-settings.php:367
+#: admin/class-swfl-admin-settings.php:366
 msgid "Upstream requests per minute"
 msgstr "Richieste API al minuto"
 
-#: admin/class-swfl-admin-settings.php:376
+#: admin/class-swfl-admin-settings.php:375
 msgid "Site-wide limit for the uncached requests to the Swiss Unihockey API that the public REST routes may cause per clock minute (0-10000, default 120, 0 turns the limit off); every page of a long list counts. When it is used up, the routes answer from an expired cached copy if there is one, otherwise with 503 and Retry-After. Shortcode page views, the admin area, administrators and the cache warm-up are not limited. Parallel requests never exceed the limit; under heavy load a few may be refused just before it is reached. Can be overridden with the swfl_upstream_budget filter."
 msgstr "Limite complessivo del sito per le richieste non in cache all’API Swiss Unihockey che le route REST pubbliche possono causare al minuto (da 0 a 10000, predefinito 120, 0 disattiva il limite); conta ogni pagina di un elenco lungo. Quando è esaurito, le route rispondono con una copia scaduta dalla cache, se esiste, altrimenti con 503 e Retry-After. Le pagine con shortcode, l’area di amministrazione, gli amministratori e il preriscaldamento della cache non sono limitati. Le richieste parallele non superano mai il limite; sotto carico elevato alcune possono essere respinte poco prima di raggiungerlo. Può essere sovrascritto con il filtro swfl_upstream_budget."
 
-#: admin/class-swfl-admin-settings.php:386
+#: admin/class-swfl-admin-settings.php:385
 msgid "Upstream requests per minute and visitor"
 msgstr "Richieste API al minuto per visitatore"
 
-#: admin/class-swfl-admin-settings.php:395
+#: admin/class-swfl-admin-settings.php:394
 msgid "Share of the site-wide limit above that one visitor (IP address, IPv6 /64 prefix) may use per minute (0-10000, default 20, 0 turns the share off). One or two addresses can then no longer use the limit up for all visitors. A visitor beyond the share gets an expired cached copy or 429 with Retry-After, and appears under \"Blocked visitors\". Can be overridden with the swfl_upstream_visitor_budget filter."
 msgstr "Quota del limite qui sopra che un visitatore (indirizzo IP, prefisso IPv6 /64) può usare al minuto (da 0 a 10000, predefinito 20, 0 disattiva la quota). Così uno o due indirizzi non possono più esaurire il limite per tutti i visitatori. Un visitatore che supera la sua quota riceve una copia scaduta dalla cache o 429 con Retry-After e compare in «Visitatori bloccati». Può essere sovrascritto con il filtro swfl_upstream_visitor_budget."
 
-#: admin/class-swfl-admin-settings.php:407
+#: admin/class-swfl-admin-settings.php:406
 msgid "Trusted proxies"
 msgstr "Proxy affidabili"
 
-#: admin/class-swfl-admin-settings.php:415
+#: admin/class-swfl-admin-settings.php:414
 msgid "Only if the site sits behind a reverse proxy or CDN that does not pass the real visitor address on to the web server: one IP address or range per line (CIDR notation, IPv4 from /8 and IPv6 from /16). For requests from these addresses the plugin reads the visitor from the X-Forwarded-For header for the REST rate limit; for all other requests the header is ignored. Leave empty to ignore forwarded headers. Better: restore the real address in the web server (mod_remoteip, real_ip_header). Can be extended with the swfl_trusted_proxies filter."
 msgstr "Solo se il sito si trova dietro un reverse proxy o una CDN che non trasmette l’indirizzo reale del visitatore al server web: un indirizzo IP o un intervallo per riga (notazione CIDR, IPv4 da /8 e IPv6 da /16). Per le richieste provenienti da questi indirizzi il plugin legge il visitatore dall’intestazione X-Forwarded-For per il limite di richieste REST; per tutte le altre richieste l’intestazione viene ignorata. Lasciare vuoto per ignorare le intestazioni inoltrate. Meglio: ripristinare l’indirizzo reale nel server web (mod_remoteip, real_ip_header). Può essere esteso con il filtro swfl_trusted_proxies."
 
-#: admin/class-swfl-admin-settings.php:434
+#: admin/class-swfl-admin-settings.php:433
 msgid "Cache lifetime: games (seconds)"
 msgstr "Durata della cache: partite (secondi)"
 
-#: admin/class-swfl-admin-settings.php:435
+#: admin/class-swfl-admin-settings.php:434
 msgid "Cache lifetime: rankings (seconds)"
 msgstr "Durata della cache: classifiche (secondi)"
 
-#: admin/class-swfl-admin-settings.php:436
+#: admin/class-swfl-admin-settings.php:435
 msgid "Cache lifetime: game events (seconds)"
 msgstr "Durata della cache: eventi delle partite (secondi)"
 
-#: admin/class-swfl-admin-settings.php:437
+#: admin/class-swfl-admin-settings.php:436
 msgid "Cache lifetime: topscorers (seconds)"
 msgstr "Durata della cache: topscorer (secondi)"
 
-#: admin/class-swfl-admin-settings.php:438
+#: admin/class-swfl-admin-settings.php:437
 msgid "Cache lifetime: leagues (seconds)"
 msgstr "Durata della cache: leghe (secondi)"
 
-#: admin/class-swfl-admin-settings.php:439
+#: admin/class-swfl-admin-settings.php:438
 msgid "Cache lifetime: seasons (seconds)"
 msgstr "Durata della cache: stagioni (secondi)"
 
-#: admin/class-swfl-admin-settings.php:440
+#: admin/class-swfl-admin-settings.php:439
 msgid "Cache lifetime: clubs and club statistics (seconds)"
 msgstr "Durata della cache: club e statistiche dei club (secondi)"
 
-#: admin/class-swfl-admin-settings.php:441
+#: admin/class-swfl-admin-settings.php:440
 msgid "Cache lifetime: cups (seconds)"
 msgstr "Durata della cache: coppe (secondi)"
 
-#: admin/class-swfl-admin-settings.php:442
+#: admin/class-swfl-admin-settings.php:441
 msgid "Cache lifetime: groups (seconds)"
 msgstr "Durata della cache: gruppi (secondi)"
 
-#: admin/class-swfl-admin-settings.php:443
+#: admin/class-swfl-admin-settings.php:442
 msgid "Cache lifetime: teams (seconds)"
 msgstr "Durata della cache: squadre (secondi)"
 
-#: admin/class-swfl-admin-settings.php:444
+#: admin/class-swfl-admin-settings.php:443
 msgid "Cache lifetime: player profiles (seconds)"
 msgstr "Durata della cache: profili dei giocatori (secondi)"
 
-#: admin/class-swfl-admin-settings.php:445
+#: admin/class-swfl-admin-settings.php:444
 msgid "Cache lifetime: national players (seconds)"
 msgstr "Durata della cache: giocatori della nazionale (secondi)"
 
 #. translators: %d: default cache lifetime in seconds.
-#: admin/class-swfl-admin-settings.php:463
+#: admin/class-swfl-admin-settings.php:462
 #, php-format
 msgid "How long API responses are cached (30-86400 seconds, default %d). Use a low value such as 120 for near-live updates during a match."
 msgstr "Per quanto tempo le risposte dell’API restano in cache (da 30 a 86400 secondi, predefinito %d). Un valore basso come 120 dà dati quasi in diretta durante una partita."
 
-#: admin/class-swfl-admin-settings.php:490
+#: admin/class-swfl-admin-settings.php:489
 msgid "Cache warm-up interval (minutes)"
 msgstr "Intervallo di preriscaldamento della cache (minuti)"
 
-#: admin/class-swfl-admin-settings.php:499
+#: admin/class-swfl-admin-settings.php:498
 msgid "A background job (WP-Cron) refreshes the games, rankings and topscorers of your club in this interval, so visitors never wait for the API (0-1440 minutes, default 30, 0 turns the warm-up off). It needs the club number and a site that triggers WP-Cron regularly."
 msgstr "Un processo in background (WP-Cron) aggiorna a questo intervallo le partite, le classifiche e i topscorer del tuo club, così i visitatori non aspettano mai l’API (da 0 a 1440 minuti, predefinito 30, 0 disattiva il preriscaldamento). Richiede il numero del club e un sito che avvii WP-Cron regolarmente."
 
-#: admin/class-swfl-admin-settings.php:509
+#: admin/class-swfl-admin-settings.php:508
 msgid "Warm up after clearing the cache"
 msgstr "Preriscaldare dopo aver svuotato la cache"
 
-#: admin/class-swfl-admin-settings.php:515
+#: admin/class-swfl-admin-settings.php:514
 msgid "Refill the cache in the background right after you clear it manually, instead of waiting for the next scheduled run."
 msgstr "Riempire la cache in background subito dopo averla svuotata manualmente, invece di attendere la prossima esecuzione pianificata."
 
 #. translators: %s: list of entries that are neither an IP address nor a CIDR range.
-#: admin/class-swfl-admin-settings.php:618
+#: admin/class-swfl-admin-settings.php:617
 #, php-format
 msgid "Ignored invalid trusted proxy entries: %s"
 msgstr "Voci non valide dei proxy affidabili ignorate: %s"
 
 #. translators: %d: number of trusted proxy entries that are used.
-#: admin/class-swfl-admin-settings.php:627
+#: admin/class-swfl-admin-settings.php:626
 #, php-format
 msgid "Only the first %d trusted proxy entries are used."
 msgstr "Vengono usate solo le prime %d voci dei proxy affidabili."
 
 #. translators: %s: club name returned by the Swiss Unihockey API.
-#: admin/class-swfl-admin-settings.php:820
+#: admin/class-swfl-admin-settings.php:819
 #, php-format
 msgid "Club name automatically set to: %s"
 msgstr "Nome del club impostato automaticamente: %s"
 
 #. translators: %s: club ID that was entered in the settings.
-#: admin/class-swfl-admin-settings.php:831
+#: admin/class-swfl-admin-settings.php:830
 #, php-format
 msgid "Could not find club name for club ID: %s"
 msgstr "Nessun nome del club trovato per l’ID del club %s."
 
-#: admin/class-swfl-admin-settings.php:845
+#: admin/class-swfl-admin-settings.php:844
 msgid "The plugin needs the following information to work:"
 msgstr "Il plugin ha bisogno delle seguenti informazioni per funzionare:"
 
@@ -340,42 +337,42 @@ msgid "Saving failed. Please reload the page and try again."
 msgstr "Salvataggio non riuscito. Ricaricare la pagina e riprovare."
 
 #: admin/class-swfl-admin.php:166
-#: admin/partials/swfl-admin-display.php:38
+#: admin/partials/swfl-admin-display.php:39
 #: admin/partials/swfl-admin-overview-display.php:29
 #: admin/partials/swfl-admin-shortcodes-display.php:44
 msgid "Club overview"
 msgstr "Panoramica del club"
 
 #: admin/class-swfl-admin.php:168
-#: admin/partials/swfl-admin-display.php:40
+#: admin/partials/swfl-admin-display.php:41
 #: admin/partials/swfl-admin-helper-league-display.php:25
-#: includes/class-swfl-display.php:298
+#: includes/class-swfl-display.php:304
 msgid "Leagues"
 msgstr "Leghe"
 
 #: admin/class-swfl-admin.php:169
-#: admin/partials/swfl-admin-display.php:41
+#: admin/partials/swfl-admin-display.php:42
 #: admin/partials/swfl-admin-helper-teams-display.php:25
-#: includes/class-swfl-display.php:393
+#: includes/class-swfl-display.php:399
 msgid "Clubs"
 msgstr "Club"
 
 #: admin/class-swfl-admin.php:170
-#: admin/partials/swfl-admin-display.php:39
+#: admin/partials/swfl-admin-display.php:40
 #: includes/class-swfl-display-stats.php:252
 #: includes/class-swfl-display-stats.php:269
 msgid "Games"
 msgstr "Partite"
 
 #: admin/class-swfl-admin.php:171
-#: admin/partials/swfl-admin-display.php:42
+#: admin/partials/swfl-admin-display.php:43
 #: admin/partials/swfl-admin-helper-seasons-display.php:25
-#: includes/class-swfl-display.php:347
+#: includes/class-swfl-display.php:353
 msgid "Seasons"
 msgstr "Stagioni"
 
 #: admin/class-swfl-admin.php:172
-#: admin/partials/swfl-admin-display.php:43
+#: admin/partials/swfl-admin-display.php:44
 msgid "Shortcodes"
 msgstr "Shortcode"
 
@@ -402,61 +399,63 @@ msgstr "Non hai i permessi per eseguire questa azione"
 msgid "You do not have permission to access this page."
 msgstr "Non hai i permessi per accedere a questa pagina."
 
-#: admin/partials/swfl-admin-display.php:31
+#: admin/partials/swfl-admin-display.php:32
 msgid "Club"
 msgstr "Club"
 
-#: admin/partials/swfl-admin-display.php:32
-#: includes/class-swfl-display.php:397
-#: includes/class-swfl-display.php:408
+#: admin/partials/swfl-admin-display.php:33
+#: includes/class-swfl-display.php:403
+#: includes/class-swfl-display.php:414
 msgid "Club ID"
 msgstr "ID del club"
 
-#: admin/partials/swfl-admin-display.php:33
+#: admin/partials/swfl-admin-display.php:34
+#: includes/class-swfl-display.php:356
+#: includes/class-swfl-display.php:367
 msgid "Season"
 msgstr "Stagione"
 
-#: admin/partials/swfl-admin-display.php:34
+#: admin/partials/swfl-admin-display.php:35
 msgid "Partner API"
 msgstr "API partner"
 
-#: admin/partials/swfl-admin-display.php:34
+#: admin/partials/swfl-admin-display.php:35
 msgid "Free API"
 msgstr "API gratuita"
 
-#: admin/partials/swfl-admin-display.php:38
+#: admin/partials/swfl-admin-display.php:39
 msgid "Teams and all games of the club"
 msgstr "Squadre e tutte le partite del club"
 
-#: admin/partials/swfl-admin-display.php:39
+#: admin/partials/swfl-admin-display.php:40
 msgid "Games per team with details and game events"
 msgstr "Partite per squadra con dettagli ed eventi"
 
-#: admin/partials/swfl-admin-display.php:40
+#: admin/partials/swfl-admin-display.php:41
 msgid "Look up league, game class and group IDs"
 msgstr "Cercare gli ID di leghe, classi di gioco e gruppi"
 
-#: admin/partials/swfl-admin-display.php:41
+#: admin/partials/swfl-admin-display.php:42
 msgid "Club IDs of all clubs"
 msgstr "ID di tutti i club"
 
-#: admin/partials/swfl-admin-display.php:42
+#: admin/partials/swfl-admin-display.php:43
 msgid "Available seasons"
 msgstr "Stagioni disponibili"
 
-#: admin/partials/swfl-admin-display.php:43
+#: admin/partials/swfl-admin-display.php:44
 msgid "All shortcodes with their attributes"
 msgstr "Tutti gli shortcode con i loro attributi"
 
-#: admin/partials/swfl-admin-display.php:44
+#: admin/partials/swfl-admin-display.php:45
 msgid "API, club, design and cache"
 msgstr "API, club, design e cache"
 
-#: admin/partials/swfl-admin-display.php:50
+#: admin/partials/swfl-admin-display.php:51
 msgid "Overview and management of your Swiss Floorball data"
 msgstr "Panoramica e gestione dei tuoi dati Swiss Floorball"
 
-#: admin/partials/swfl-admin-display.php:56
+#: admin/partials/swfl-admin-display.php:57
 #: admin/partials/swfl-admin-overview-display.php:43
 msgid "Please configure the settings first (club ID and season)."
 msgstr "Configurare prima le impostazioni (ID del club e stagione)."
@@ -534,113 +533,106 @@ msgstr[1] "%d voci in cache sono state eliminate."
 msgid "The site-wide limit of %2$d upstream requests per minute was reached %1$s ago. Visitors received cached data or a \"temporarily unavailable\" answer. If this was normal traffic, raise \"Upstream requests per minute\" below."
 msgstr "Il limite complessivo di %2$d richieste API al minuto è stato raggiunto %1$s fa. I visitatori hanno ricevuto dati dalla cache o una risposta «temporaneamente non disponibile». Se si trattava di traffico normale, aumentare «Richieste API al minuto» qui sotto."
 
-#: admin/partials/swfl-admin-settings-display.php:63
-msgid "Plugin settings"
-msgstr "Impostazioni del plugin"
-
-#: admin/partials/swfl-admin-settings-display.php:65
-msgid "Enter the information the plugin needs to connect to the Swiss Floorball API."
-msgstr "Inserire le informazioni di cui il plugin ha bisogno per connettersi all’API Swiss Floorball."
-
-#: admin/partials/swfl-admin-settings-display.php:72
+#: admin/partials/swfl-admin-settings-display.php:70
 msgid "Changes are saved automatically."
 msgstr "Le modifiche vengono salvate automaticamente."
 
-#: admin/partials/swfl-admin-settings-display.php:73
+#: admin/partials/swfl-admin-settings-display.php:71
 msgid "Save settings"
 msgstr "Salva le impostazioni"
 
-#: admin/partials/swfl-admin-settings-display.php:78
+#: admin/partials/swfl-admin-settings-display.php:76
 msgid "Blocked visitors"
 msgstr "Visitatori bloccati"
 
-#: admin/partials/swfl-admin-settings-display.php:79
+#: admin/partials/swfl-admin-settings-display.php:77
 msgid "Visitors the REST rate limit blocked during the last hour (IPv4 addresses, IPv6 /64 prefixes). A block lasts until the end of the minute. If many visitors share one address (a reverse proxy, CDN or company network), enter the proxy under \"Trusted proxies\" or raise \"REST requests per minute and visitor\". Entries are removed an hour after their last block."
 msgstr "Visitatori che il limite di richieste REST ha bloccato nell’ultima ora (indirizzi IPv4, prefissi IPv6 /64). Un blocco dura fino alla fine del minuto. Se molti visitatori condividono un indirizzo (reverse proxy, CDN o rete aziendale), inserire il proxy in «Proxy affidabili» o aumentare «Richieste REST al minuto per visitatore». Le voci vengono rimosse un’ora dopo il loro ultimo blocco."
 
-#: admin/partials/swfl-admin-settings-display.php:84
+#: admin/partials/swfl-admin-settings-display.php:82
 msgid "No visitor was blocked during the last hour."
 msgstr "Nessun visitatore è stato bloccato nell’ultima ora."
 
-#: admin/partials/swfl-admin-settings-display.php:90
+#: admin/partials/swfl-admin-settings-display.php:88
 msgid "Address"
 msgstr "Indirizzo"
 
-#: admin/partials/swfl-admin-settings-display.php:91
+#: admin/partials/swfl-admin-settings-display.php:89
 msgid "Status"
 msgstr "Stato"
 
-#: admin/partials/swfl-admin-settings-display.php:92
+#: admin/partials/swfl-admin-settings-display.php:90
 msgid "Blocked minutes"
 msgstr "Minuti bloccati"
 
-#: admin/partials/swfl-admin-settings-display.php:93
+#: admin/partials/swfl-admin-settings-display.php:91
 msgid "First block"
 msgstr "Primo blocco"
 
-#: admin/partials/swfl-admin-settings-display.php:100
+#: admin/partials/swfl-admin-settings-display.php:98
 msgid "unknown address"
 msgstr "indirizzo sconosciuto"
 
 #. translators: %s: time left, e.g. "42 seconds".
-#: admin/partials/swfl-admin-settings-display.php:105
+#: admin/partials/swfl-admin-settings-display.php:103
 #, php-format
 msgid "Blocked, %s left"
 msgstr "Bloccato, ancora per %s"
 
 #. translators: %s: how long ago, e.g. "12 minutes".
-#: admin/partials/swfl-admin-settings-display.php:108
+#: admin/partials/swfl-admin-settings-display.php:106
 #, php-format
 msgid "Released %s ago"
 msgstr "Sbloccato %s fa"
 
 #. translators: %s: how long ago, e.g. "40 minutes".
-#: admin/partials/swfl-admin-settings-display.php:116
+#: admin/partials/swfl-admin-settings-display.php:114
 #, php-format
 msgid "%s ago"
 msgstr "%s fa"
 
-#: admin/partials/swfl-admin-settings-display.php:129
+#: admin/class-swfl-admin-settings.php:53
+#: admin/partials/swfl-admin-settings-display.php:127
 msgid "Cache"
 msgstr "Cache"
 
-#: admin/partials/swfl-admin-settings-display.php:130
+#: admin/partials/swfl-admin-settings-display.php:128
 msgid "Delete all cached API data to load fresh data from the server."
 msgstr "Eliminare tutti i dati API in cache per caricare dati aggiornati dal server."
 
-#: admin/partials/swfl-admin-settings-display.php:134
+#: admin/partials/swfl-admin-settings-display.php:132
 msgid "Do you really want to clear the whole cache?"
 msgstr "Svuotare davvero tutta la cache?"
 
-#: admin/partials/swfl-admin-settings-display.php:135
+#: admin/partials/swfl-admin-settings-display.php:133
 msgid "Clear cache"
 msgstr "Svuota la cache"
 
-#: admin/partials/swfl-admin-settings-display.php:141
+#: admin/partials/swfl-admin-settings-display.php:139
 msgid "Help"
 msgstr "Aiuto"
 
-#: admin/partials/swfl-admin-settings-display.php:142
+#: admin/partials/swfl-admin-settings-display.php:140
 msgid "Club number:"
 msgstr "Numero del club:"
 
-#: admin/partials/swfl-admin-settings-display.php:142
+#: admin/partials/swfl-admin-settings-display.php:140
 msgid "The unique ID of your club at Swiss Floorball."
 msgstr "L’ID univoco del tuo club presso Swiss Floorball."
 
-#: admin/partials/swfl-admin-settings-display.php:143
+#: admin/partials/swfl-admin-settings-display.php:141
 msgid "Club name:"
 msgstr "Nome del club:"
 
-#: admin/partials/swfl-admin-settings-display.php:143
+#: admin/partials/swfl-admin-settings-display.php:141
 msgid "The official name of your club (loaded automatically)."
 msgstr "Il nome ufficiale del tuo club (caricato automaticamente)."
 
-#: admin/partials/swfl-admin-settings-display.php:144
+#: admin/partials/swfl-admin-settings-display.php:142
 msgid "Current season:"
 msgstr "Stagione attuale:"
 
-#: admin/partials/swfl-admin-settings-display.php:144
+#: admin/partials/swfl-admin-settings-display.php:142
 msgid "The start year of the current season (e.g. 2025)."
 msgstr "L’anno di inizio della stagione attuale (ad es. 2025)."
 
@@ -981,8 +973,8 @@ msgstr "Dettagli della partita"
 
 #: includes/class-swfl-display-stats.php:242
 #: includes/class-swfl-display-stats.php:247
-#: includes/class-swfl-widgets.php:1095
-#: includes/class-swfl-widgets.php:1101
+#: includes/class-swfl-widgets.php:1112
+#: includes/class-swfl-widgets.php:1118
 msgid "Ranking"
 msgstr "Classifica"
 
@@ -1011,7 +1003,7 @@ msgstr "Differenza reti"
 #: includes/class-swfl-display-stats.php:271
 #: includes/class-swfl-display-stats.php:505
 #: includes/class-swfl-display-stats.php:541
-#: includes/class-swfl-widgets.php:1223
+#: includes/class-swfl-widgets.php:1240
 msgid "Points"
 msgstr "Punti"
 
@@ -1040,10 +1032,10 @@ msgstr "Ruolo"
 
 #: includes/class-swfl-display-stats.php:437
 #: includes/class-swfl-display-stats.php:450
-#: includes/class-swfl-display.php:301
-#: includes/class-swfl-display.php:314
-#: includes/class-swfl-display.php:686
-#: includes/class-swfl-display.php:697
+#: includes/class-swfl-display.php:307
+#: includes/class-swfl-display.php:320
+#: includes/class-swfl-display.php:692
+#: includes/class-swfl-display.php:703
 msgid "Name"
 msgstr "Nome"
 
@@ -1094,198 +1086,198 @@ msgstr "Evento"
 msgid "Goal"
 msgstr "Rete"
 
-#: includes/class-swfl-display.php:58
+#: includes/class-swfl-display.php:64
 msgid "This data is not available in the free API. It is only available through the Partner API, which can be enabled in the plugin settings."
 msgstr "Questi dati non sono disponibili nell’API gratuita. Sono disponibili solo tramite l’API partner, che si può attivare nelle impostazioni del plugin."
 
-#: includes/class-swfl-display.php:62
+#: includes/class-swfl-display.php:68
 msgid "Signing in to the Partner API failed. Please check the API key and secret in the plugin settings."
 msgstr "L’accesso all’API partner non è riuscito. Verificare la chiave e il segreto API nelle impostazioni del plugin."
 
-#: includes/class-swfl-display.php:65
+#: includes/class-swfl-display.php:71
 #: includes/class-swfl-rest.php:472
 msgid "The data could not be loaded."
 msgstr "Non è stato possibile caricare i dati."
 
 #. translators: %s: error message returned by the Swiss Unihockey API.
-#: includes/class-swfl-display.php:71
+#: includes/class-swfl-display.php:77
 #, php-format
 msgid "Answer of the API: %s"
 msgstr "Risposta dell’API: %s"
 
 #. translators: %d: number of teams registered with Swiss Floorball.
-#: includes/class-swfl-display.php:153
+#: includes/class-swfl-display.php:159
 #, php-format
 msgid "Teams registered with Swiss Floorball: %d"
 msgstr "Squadre iscritte presso Swiss Floorball: %d"
 
-#: includes/class-swfl-display.php:156
+#: includes/class-swfl-display.php:162
 msgid "Teams of the club"
 msgstr "Squadre del club"
 
-#: includes/class-swfl-display.php:159
-#: includes/class-swfl-display.php:197
+#: includes/class-swfl-display.php:165
+#: includes/class-swfl-display.php:203
 msgid "Team ID"
 msgstr "ID della squadra"
 
-#: includes/class-swfl-display.php:160
-#: includes/class-swfl-display.php:198
-#: includes/class-swfl-display.php:239
-#: includes/class-swfl-display.php:246
+#: includes/class-swfl-display.php:166
+#: includes/class-swfl-display.php:204
+#: includes/class-swfl-display.php:245
+#: includes/class-swfl-display.php:252
 msgid "Team name"
 msgstr "Nome della squadra"
 
-#: includes/class-swfl-display.php:161
-#: includes/class-swfl-display.php:199
+#: includes/class-swfl-display.php:167
+#: includes/class-swfl-display.php:205
 msgid "Championship"
 msgstr "Campionato"
 
-#: includes/class-swfl-display.php:162
-#: includes/class-swfl-display.php:200
+#: includes/class-swfl-display.php:168
+#: includes/class-swfl-display.php:206
 msgid "League ID"
 msgstr "ID della lega"
 
-#: includes/class-swfl-display.php:163
-#: includes/class-swfl-display.php:201
+#: includes/class-swfl-display.php:169
+#: includes/class-swfl-display.php:207
 msgid "Game Class ID"
 msgstr "ID della classe di gioco"
 
-#: includes/class-swfl-display.php:164
-#: includes/class-swfl-display.php:202
+#: includes/class-swfl-display.php:170
+#: includes/class-swfl-display.php:208
 msgid "Group ID"
 msgstr "ID del gruppo"
 
-#: includes/class-swfl-display.php:165
-#: includes/class-swfl-display.php:203
+#: includes/class-swfl-display.php:171
+#: includes/class-swfl-display.php:209
 msgid "Cup"
 msgstr "Coppa"
 
-#: includes/class-swfl-display.php:236
+#: includes/class-swfl-display.php:242
 msgid "Standings of the club teams"
 msgstr "Classifiche delle squadre del club"
 
-#: includes/class-swfl-display.php:240
-#: includes/class-swfl-display.php:247
+#: includes/class-swfl-display.php:246
+#: includes/class-swfl-display.php:253
 msgid "Championship standing"
 msgstr "Posizione in campionato"
 
-#: includes/class-swfl-display.php:263
-#: includes/class-swfl-widgets.php:670
-#: includes/class-swfl-widgets.php:694
+#: includes/class-swfl-display.php:269
+#: includes/class-swfl-widgets.php:687
+#: includes/class-swfl-widgets.php:711
 msgid "Club games"
 msgstr "Partite del club"
 
-#: includes/class-swfl-display.php:263
-#: includes/class-swfl-widgets.php:670
-#: includes/class-swfl-widgets.php:707
+#: includes/class-swfl-display.php:269
+#: includes/class-swfl-widgets.php:687
+#: includes/class-swfl-widgets.php:724
 msgid "Games of the club"
 msgstr "Partite del club"
 
-#: includes/class-swfl-display.php:274
-#: includes/class-swfl-widgets.php:750
-#: includes/class-swfl-widgets.php:777
+#: includes/class-swfl-display.php:280
+#: includes/class-swfl-widgets.php:767
+#: includes/class-swfl-widgets.php:794
 msgid "Team games"
 msgstr "Partite della squadra"
 
-#: includes/class-swfl-display.php:274
-#: includes/class-swfl-widgets.php:750
-#: includes/class-swfl-widgets.php:801
+#: includes/class-swfl-display.php:280
+#: includes/class-swfl-widgets.php:767
+#: includes/class-swfl-widgets.php:818
 msgid "Games of the team"
 msgstr "Partite della squadra"
 
-#: includes/class-swfl-display.php:302
-#: includes/class-swfl-display.php:315
+#: includes/class-swfl-display.php:308
+#: includes/class-swfl-display.php:321
 msgid "League number"
 msgstr "Numero della lega"
 
-#: includes/class-swfl-display.php:303
-#: includes/class-swfl-display.php:316
+#: includes/class-swfl-display.php:309
+#: includes/class-swfl-display.php:322
 msgid "Game class"
 msgstr "Classe di gioco"
 
-#: includes/class-swfl-display.php:351
-#: includes/class-swfl-display.php:362
+#: includes/class-swfl-display.php:357
+#: includes/class-swfl-display.php:368
 msgid "Season ID"
 msgstr "ID della stagione"
 
-#: includes/class-swfl-display.php:432
+#: includes/class-swfl-display.php:438
 msgid "Missing parameters for the calendar."
 msgstr "Parametri mancanti per il calendario."
 
-#: includes/class-swfl-display.php:451
+#: includes/class-swfl-display.php:457
 msgid "Subscribe to the calendar"
 msgstr "Abbonati al calendario"
 
-#: includes/class-swfl-display.php:542
+#: includes/class-swfl-display.php:548
 msgid "No upcoming games found."
 msgstr "Nessuna partita futura trovata."
 
-#: includes/class-swfl-display.php:549
+#: includes/class-swfl-display.php:555
 msgid "Upcoming games"
 msgstr "Prossime partite"
 
-#: includes/class-swfl-display.php:551
+#: includes/class-swfl-display.php:557
 msgid "Game calendar"
 msgstr "Calendario delle partite"
 
-#: includes/class-swfl-display.php:554
-#: includes/class-swfl-display.php:563
+#: includes/class-swfl-display.php:560
+#: includes/class-swfl-display.php:569
 msgid "Date"
 msgstr "Data"
 
-#: includes/class-swfl-display.php:555
-#: includes/class-swfl-display.php:564
+#: includes/class-swfl-display.php:561
+#: includes/class-swfl-display.php:570
 msgid "Home"
 msgstr "Casa"
 
-#: includes/class-swfl-display.php:556
-#: includes/class-swfl-display.php:567
+#: includes/class-swfl-display.php:562
+#: includes/class-swfl-display.php:573
 msgid "Away"
 msgstr "Ospiti"
 
-#: includes/class-swfl-display.php:557
-#: includes/class-swfl-display.php:570
+#: includes/class-swfl-display.php:563
+#: includes/class-swfl-display.php:576
 msgid "Venue"
 msgstr "Luogo"
 
-#: includes/class-swfl-display.php:593
-#: includes/class-swfl-display.php:598
+#: includes/class-swfl-display.php:599
+#: includes/class-swfl-display.php:604
 msgid "Cups"
 msgstr "Coppe"
 
-#: includes/class-swfl-display.php:601
 #: includes/class-swfl-display.php:607
+#: includes/class-swfl-display.php:613
 msgid "Round"
 msgstr "Turno"
 
-#: includes/class-swfl-display.php:641
-#: includes/class-swfl-display.php:646
+#: includes/class-swfl-display.php:647
+#: includes/class-swfl-display.php:652
 msgid "Groups"
 msgstr "Gruppi"
 
-#: includes/class-swfl-display.php:649
 #: includes/class-swfl-display.php:655
+#: includes/class-swfl-display.php:661
 msgid "Group"
 msgstr "Gruppo"
 
-#: includes/class-swfl-display.php:678
-#: includes/class-swfl-display.php:683
+#: includes/class-swfl-display.php:684
+#: includes/class-swfl-display.php:689
 msgid "Teams"
 msgstr "Squadre"
 
-#: includes/class-swfl-display.php:687
-#: includes/class-swfl-display.php:698
+#: includes/class-swfl-display.php:693
+#: includes/class-swfl-display.php:704
 msgid "Website"
 msgstr "Sito web"
 
-#: includes/class-swfl-display.php:754
-#: includes/class-swfl-display.php:765
-#: includes/class-swfl-display.php:827
-#: includes/class-swfl-display.php:832
+#: includes/class-swfl-display.php:760
+#: includes/class-swfl-display.php:771
+#: includes/class-swfl-display.php:833
+#: includes/class-swfl-display.php:838
 msgid "Club logo"
 msgstr "Logo del club"
 
-#: includes/class-swfl-display.php:824
+#: includes/class-swfl-display.php:830
 msgid "Match-up"
 msgstr "Incontro"
 
@@ -1406,99 +1398,99 @@ msgstr "Il servizio è sovraccarico, riprovare più tardi."
 msgid "Swiss Floorball API cache warm-up (every %d minutes)"
 msgstr "Swiss Floorball API: preriscaldamento della cache (ogni %d minuti)"
 
-#: includes/class-swfl-widgets.php:288
+#: includes/class-swfl-widgets.php:290
 msgid "Actions"
 msgstr "Azioni"
 
-#: includes/class-swfl-widgets.php:399
+#: includes/class-swfl-widgets.php:406
 msgid "Details"
 msgstr "Dettagli"
 
-#: includes/class-swfl-widgets.php:529
-#: includes/class-swfl-widgets.php:630
-#: includes/class-swfl-widgets.php:957
+#: includes/class-swfl-widgets.php:546
+#: includes/class-swfl-widgets.php:647
+#: includes/class-swfl-widgets.php:974
 msgid "No games found."
 msgstr "Nessuna partita trovata."
 
-#: includes/class-swfl-widgets.php:651
-#: includes/class-swfl-widgets.php:823
+#: includes/class-swfl-widgets.php:668
+#: includes/class-swfl-widgets.php:840
 msgid "The attribute club_id is missing."
 msgstr "Manca l’attributo club_id."
 
-#: includes/class-swfl-widgets.php:696
+#: includes/class-swfl-widgets.php:713
 msgid "Previous week"
 msgstr "Settimana precedente"
 
-#: includes/class-swfl-widgets.php:698
+#: includes/class-swfl-widgets.php:715
 msgid "Next week"
 msgstr "Settimana successiva"
 
-#: includes/class-swfl-widgets.php:711
+#: includes/class-swfl-widgets.php:728
 msgid "No games found this week."
 msgstr "Nessuna partita trovata in questa settimana."
 
-#: includes/class-swfl-widgets.php:730
+#: includes/class-swfl-widgets.php:747
 msgid "The attribute team_id is missing."
 msgstr "Manca l’attributo team_id."
 
-#: includes/class-swfl-widgets.php:779
-#: includes/class-swfl-widgets.php:919
+#: includes/class-swfl-widgets.php:796
+#: includes/class-swfl-widgets.php:936
 msgid "Earlier games"
 msgstr "Partite precedenti"
 
 #. translators: 1: first game number, 2: last game number, 3: total number of games.
-#: includes/class-swfl-widgets.php:785
+#: includes/class-swfl-widgets.php:802
 #: public/class-swfl-public-assets.php:145
 #, php-format
 msgid "%1$d–%2$d of %3$d"
 msgstr "%1$d–%2$d di %3$d"
 
-#: includes/class-swfl-widgets.php:793
-#: includes/class-swfl-widgets.php:921
+#: includes/class-swfl-widgets.php:810
+#: includes/class-swfl-widgets.php:938
 msgid "More games"
 msgstr "Altre partite"
 
-#: includes/class-swfl-widgets.php:805
+#: includes/class-swfl-widgets.php:822
 msgid "No team games found."
 msgstr "Nessuna partita della squadra trovata."
 
-#: includes/class-swfl-widgets.php:858
+#: includes/class-swfl-widgets.php:875
 msgid "Team games by club"
 msgstr "Partite delle squadre per club"
 
-#: includes/class-swfl-widgets.php:860
+#: includes/class-swfl-widgets.php:877
 msgid "Select a team"
 msgstr "Scegliere una squadra"
 
-#: includes/class-swfl-widgets.php:890
+#: includes/class-swfl-widgets.php:907
 msgid "The attributes game_class and league are missing."
 msgstr "Mancano gli attributi game_class e league."
 
-#: includes/class-swfl-widgets.php:920
+#: includes/class-swfl-widgets.php:937
 msgid "Current round"
 msgstr "Turno attuale"
 
 #. translators: %d: number of games in the series.
-#: includes/class-swfl-widgets.php:986
+#: includes/class-swfl-widgets.php:1003
 #, php-format
 msgid "%d game"
 msgid_plural "%d games"
 msgstr[0] "%d partita"
 msgstr[1] "%d partite"
 
-#: includes/class-swfl-widgets.php:1074
+#: includes/class-swfl-widgets.php:1091
 msgid "The attributes league and game_class are missing."
 msgstr "Mancano gli attributi league e game_class."
 
-#: includes/class-swfl-widgets.php:1104
+#: includes/class-swfl-widgets.php:1121
 msgid "No data found."
 msgstr "Nessun dato trovato."
 
-#: includes/class-swfl-widgets.php:1143
+#: includes/class-swfl-widgets.php:1160
 msgid "No Mobiliar topscorers found."
 msgstr "Nessun topscorer La Mobiliare trovato."
 
-#: includes/class-swfl-widgets.php:1145
+#: includes/class-swfl-widgets.php:1162
 msgid "die Mobiliar topscorers"
 msgstr "Topscorer La Mobiliare"
 
@@ -1506,14 +1498,34 @@ msgstr "Topscorer La Mobiliare"
 msgid "The data could not be loaded just now. Please try again in a moment."
 msgstr "Al momento non è stato possibile caricare i dati. Riprovare tra un attimo."
 
-#: admin/class-swfl-admin-settings.php:174
+#: admin/class-swfl-admin-settings.php:173
 msgid "The API secret that belongs to the API key above. Both are required. It is stored in the database and never shown again, not even here: leave the field empty to keep the stored secret."
 msgstr "Il segreto API che appartiene alla chiave qui sopra. Sono richiesti entrambi. Il segreto viene salvato nel database e non viene più mostrato, nemmeno qui: lasciare vuoto il campo per mantenere il segreto salvato."
 
-#: admin/class-swfl-admin-settings.php:935
+#: admin/class-swfl-admin-settings.php:934
 msgid "Stored – leave empty to keep it"
 msgstr "Salvato – lasciare vuoto per mantenerlo"
 
-#: admin/class-swfl-admin-settings.php:1000
+#: admin/class-swfl-admin-settings.php:999
 msgid "Remove the stored secret"
 msgstr "Rimuovi il segreto salvato"
+
+#: admin/class-swfl-admin-settings.php:49
+msgid "Connection"
+msgstr "Connessione"
+
+#: admin/class-swfl-admin-settings.php:50
+msgid "Appearance"
+msgstr "Aspetto"
+
+#: admin/class-swfl-admin-settings.php:51
+msgid "Tables"
+msgstr "Tabelle"
+
+#: admin/class-swfl-admin-settings.php:52
+msgid "Requests and limits"
+msgstr "Richieste e limiti"
+
+#: admin/partials/swfl-admin-display.php:71
+msgid "Plugin pages"
+msgstr "Pagine del plugin"
